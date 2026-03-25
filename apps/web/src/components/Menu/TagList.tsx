@@ -1,6 +1,7 @@
 import { type Post } from "@repo/db/data";
 import { tags } from "../../functions/tags";
 import { LinkList } from "./LinkList";
+import Link from "next/link";
 
 export async function TagList({
   selectedTag,
@@ -13,7 +14,22 @@ export async function TagList({
 
   return (
     <LinkList title="Tags">
-      Tags {/* Todo implement, use the summary item */}
+      <ul className="space-y-2">
+        {postTags.map((tag) => (
+          <li key={tag}>
+            <Link
+              href={`/tag/${tag.toLowerCase()}`}
+              className={
+                selectedTag === tag
+                  ? "font-bold text-blue-500"
+                  : "text-gray-600 hover:underline"
+              }
+            >
+              #{tag}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </LinkList>
   );
 }
