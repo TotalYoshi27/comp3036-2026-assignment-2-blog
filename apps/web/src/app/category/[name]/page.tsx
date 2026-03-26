@@ -1,6 +1,7 @@
 import { AppLayout } from "@/components/Layout/AppLayout";
 import { Main } from "@/components/Main";
 import { posts } from "@repo/db/data";
+import { toUrlPath } from "@repo/utils/url";
 
 export default async function Page({
   params,
@@ -11,7 +12,7 @@ export default async function Page({
 
   // Filter posts by category
   const filteredPosts = posts.filter(
-    (post) => post.category.toLowerCase() === name.toLowerCase()
+    (post) => toUrlPath(post.category) === name
   );
 
   return <Main posts={filteredPosts} />;

@@ -2,6 +2,7 @@ import { type Post } from "@repo/db/data";
 import { tags } from "../../functions/tags";
 import { LinkList } from "./LinkList";
 import Link from "next/link";
+import { toUrlPath } from "@repo/utils/url";
 
 export async function TagList({
   selectedTag,
@@ -18,7 +19,7 @@ export async function TagList({
         {postTags.map((tag) => (
           <li key={tag}>
             <Link
-              href={`/tag/${tag.toLowerCase()}`}
+              href={`/tag/${toUrlPath(tag)}`}
               className={
                 selectedTag === tag
                   ? "font-bold text-blue-500"
@@ -32,4 +33,5 @@ export async function TagList({
       </ul>
     </LinkList>
   );
+
 }

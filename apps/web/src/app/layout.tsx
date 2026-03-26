@@ -3,6 +3,10 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { cookies } from "next/headers";
 import "./globals.css";
+import { toUrlPath } from "@repo/utils/url";
+import { TagList } from "@/components/Menu/TagList";
+import { posts } from "@repo/db/data";
+import Link from "next/link";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -59,10 +63,10 @@ export default async function RootLayout({
               <div>
                 <p className="text-sm text-gray-500 mb-2">Categories</p>
                 <ul className="space-y-2">
-                  <li><a href="/category/react">React</a></li>
-                  <li><a href="/category/node">Node</a></li>
-                  <li><a href="/category/mongo">Mongo</a></li>
-                  <li><a href="/category/devops">DevOps</a></li>
+                  <li><Link href={`/category/${toUrlPath("React")}`}>React</Link></li>
+                  <li><Link href={`/category/${toUrlPath("Node")}`}>Node</Link></li>
+                  <li><Link href={`/category/${toUrlPath("Mongo")}`}>Mongo</Link></li>
+                  <li><Link href={`/category/${toUrlPath("DevOps")}`}>DevOps</Link></li>
                 </ul>
               </div>
 
@@ -75,13 +79,8 @@ export default async function RootLayout({
                 </ul>
               </div>
 
-              <div>
-                <p className="text-sm text-gray-500 mb-2 mt-6">Tags</p>
-                <ul className="space-y-2">
-                  <li>#Back-End</li>
-                  <li>#Databases</li>
-                  <li>#Front-End</li>
-                </ul>
+              <div className="mt-6">
+                <TagList posts={posts} />
               </div>
             </nav>
           </aside>
