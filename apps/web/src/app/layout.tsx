@@ -88,13 +88,22 @@ export default async function RootLayout({
           {/* MAIN AREA */}
           <div className="flex-1 flex flex-col">
 
-            {/* TOP BAR */}
+            {/* SEARCH BAR */}
             <header className="flex items-center justify-between p-4 border-b">
-              <input
-                type="text"
-                placeholder="Search"
-                className="border rounded px-3 py-2 w-1/3"
-              />
+              <form action="/search" method="get" className="flex">
+                <input
+                  type="text"
+                  name="q"
+                  placeholder="Search"
+                  className="border rounded px-3 py-2 w-64"
+                />
+                <button
+                  type="submit"
+                  className="border px-4 py-2 rounded ml-2"
+                >
+                  🔍 Search
+                </button>
+              </form>
 
               <button className="border px-4 py-2 rounded">
                 🌙 Dark Mode
