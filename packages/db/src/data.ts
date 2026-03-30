@@ -12,7 +12,7 @@ export type Post = {
   tags: string;
   active: boolean;
 };
-
+/*
 const content = `
   # Title 1
 
@@ -27,6 +27,22 @@ const content = `
   Hic vel totam vitae illo. Non aliquid explicabo necessitatibus unde. 
   Sed exercitationem placeat consectetur nulla deserunt vel 
   iusto corrupti dicta laboris incididunt.
+`;
+*/
+const content = `
+  <h1>Title 1</h1>
+
+  <p>Illo <strong>sint voluptas</strong>. Error voluptates culpa eligendi. 
+  Hic vel totam vitae illo. Non aliquid explicabo necessitatibus unde. 
+  Sed exercitationem placeat consectetur nulla deserunt vel 
+  iusto corrupti dicta laboris incididunt.</p>
+
+  <h2>Subtitle 1</h2>
+
+  <p>Illo sint <em>voluptas</em>. Error voluptates culpa eligendi. 
+  Hic vel totam vitae illo. Non aliquid explicabo necessitatibus unde. 
+  Sed exercitationem placeat consectetur nulla deserunt vel 
+  iusto corrupti dicta laboris incididunt.</p>
 `;
 
 const description = `Illo sint voluptas. Error voluptates culpa eligendi. 
