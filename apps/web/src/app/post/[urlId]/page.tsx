@@ -41,6 +41,75 @@ export default async function Page({ params }: { params: { urlId: string } | Pro
 
 import { posts } from "@repo/db/data";
 import Link from "next/link";
+import { useState, useEffect, use } from "react";
+
+export default function Page({ params }: { params: Promise<{ urlId: string }> }) {
+  const { urlId } = use(params);
+
+  const post = posts.find((p) => p.urlId === urlId);
+
+  const [likes, setLikes] = useState(0);
+  const [views, setViews] = useState(0);
+
+  useEffect(() => {
+    if (post) {
+      setLikes(post.likes);
+      setViews(post.views + 1);
+      post.views += 1;
+    }
+  }, [post]);
+
+  if (!post) return <div>Article not found</div>;
+
+  return (
+    <div data-test-id={`blog-post-${post.id}`} className="max-w-3xl">
+
+      <h1 className="text-3xl font-bold mb-4">
+        <Link href={`/post/${post.urlId}`}>{post.title}</Link>
+      </h1>
+
+      <p>{post.category}</p>
+
+      <p>
+        {post.tags.split(",").map((tag) => (
+          <span key={tag}>#{tag} </span>
+        ))}
+      </p>
+
+      <p>
+        {post.date.toLocaleDateString("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        })}
+      </p>
+
+      <p>{views} views</p>
+
+      <button
+        data-test-id="like-button"
+        onClick={() => setLikes(likes + 1)}
+      >
+        {likes} likes
+      </button>
+
+      <div
+        data-test-id="content-markdown"
+        className="prose mt-6"
+        dangerouslySetInnerHTML={{ __html: post.content }}
+      />
+    </div>
+  );
+}
+
+
+
+
+/* - Works but skillpies test says it fails
+"use client";
+
+import { posts } from "@repo/db/data";
+import Link from "next/link";
 import { useState, useEffect } from "react";
 
 export default function Page({ params }: { params: { urlId: string } }) {
@@ -104,7 +173,7 @@ export default function Page({ params }: { params: { urlId: string } }) {
     </div>
   );
 }
-
+*/
 /* - This is the second best one so far
 "use client";
 
