@@ -4,40 +4,6 @@ import { LinkList } from "./LinkList";
 import Link from "next/link";
 import { toUrlPath } from "@repo/utils/url";
 
-/* - best one so far
-export async function TagList({
-  selectedTag,
-  posts,
-}: {
-  selectedTag?: string;
-  posts: Post[];
-}) {
-  const postTags = await tags(posts);
-
-  return (
-    <LinkList title="Tags">
-      <ul className="space-y-2">
-        {postTags.map((tag) => (
-          <li key={tag}>
-            <Link
-              href={`/tag/${toUrlPath(tag)}`}
-              className={
-                selectedTag === tag
-                  ? "font-bold text-blue-500"
-                  : "text-gray-600 hover:underline"
-              }
-            >
-              #{tag}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </LinkList>
-  );
-
-}
-*/
-
 export async function TagList({
   selectedTag,
   posts,
@@ -49,7 +15,7 @@ export async function TagList({
 
   return (
     <LinkList title="Tags">
-      <ul className="text-sm text-gray-500 dark:text-white space-y-2">
+      <ul className="text-gray-500 hover:text-gray-700 dark:text-white space-y-2"> 
         {postTags.map((tag) => {
           const count = posts.filter(
             (post) =>
@@ -68,7 +34,7 @@ export async function TagList({
                 className={
                   selectedTag === tag
                     ? "font-bold text-blue-500"
-                    : "text-gray-600 hover:underline"
+                    : "hover:underline"
                 }
               >
                 #{tag}{" "}
