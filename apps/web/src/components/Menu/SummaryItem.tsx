@@ -11,8 +11,16 @@ export function SummaryItem({
   isSelected: boolean;
   title?: string;
 }) {
-  // TODO: Implement the summary item
-  // must show the number of posts in that category and the name
-  // if if is selected it must show in different color/background
-  return <li>Item</li>;
+  return (
+    <li>
+      <a
+        href={link}
+        title={title}
+        className={isSelected ? "selected" : ""}
+      >
+        <span>{name}</span>
+        <span>{count}</span>
+      </a>
+    </li>
+  );
 }

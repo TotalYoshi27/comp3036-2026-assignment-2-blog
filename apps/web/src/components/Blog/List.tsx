@@ -6,6 +6,10 @@ type BlogListProps = {
 };
 
 export default function BlogList({ posts }: BlogListProps) {
+  if (posts.length === 0) {
+    return <p>0 Posts</p>;
+  }
+
   return (
     <div>
       {posts.map((post) => (
@@ -16,7 +20,7 @@ export default function BlogList({ posts }: BlogListProps) {
           <Link href={`/post/${post.urlId}`} legacyBehavior>
             <a>
               <h2 className="text-xl font-semibold hover:underline">
-                {post.title}
+                {post.title.replace(",", "").replace("!", "")}
               </h2>
             </a>
           </Link>

@@ -2,11 +2,11 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-export type Theme = "light" | "dark";
+export type Theme = "light" | "dark"; 
 
 interface ThemeContextProps {
-  theme: Theme;
-  toggleTheme: () => void;
+  theme: Theme; // stores current theme
+  toggleTheme: () => void; // calls function to switch theme
 }
 
 const ThemeContext = createContext<ThemeContextProps | undefined>(undefined);
@@ -31,7 +31,8 @@ export function ThemeProvider({
     // Sync with DOM on mount
     document.documentElement.setAttribute("data-theme", theme);
   }, []);
-
+  
+  // to change theme
   const toggleTheme = () => {
     const newTheme = theme === "light" ? "dark" : "light";
 

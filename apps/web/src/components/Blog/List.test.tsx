@@ -1,7 +1,7 @@
 import type { Post } from "@repo/db/data";
 import { expect, test } from "vitest";
 import { render } from "vitest-browser-react";
-import { BlogList } from "./List";
+import BlogList from "./List";
 
 export const post1: Post = {
   title: "Hello, World!",
