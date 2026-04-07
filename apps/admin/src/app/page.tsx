@@ -1,3 +1,4 @@
+/* // original code in the file
 import { posts } from "@repo/db/data";
 import { isLoggedIn } from "../utils/auth";
 import styles from "./page.module.css";
@@ -20,3 +21,11 @@ export default async function Home() {
     );
   }
 }
+*/
+
+import { redirect } from "next/navigation";
+
+export default function Home() {
+  redirect("/admin");
+}
+

@@ -37,3 +37,31 @@ html {
   --color-wsu: var(--wsu);
   --color-wsu-light: var(--wsu-light);
 }
+
+/* Admin headings */
+.admin-title {
+  @apply text-4xl font-bold mb-6;
+}
+
+.post-title {
+  @apply text-2xl font-semibold mb-2 hover:text-wsu;
+}
+
+/* Cards for posts */
+.post-card {
+  @apply border rounded-lg p-4 mb-6 flex gap-4 bg-gray-50 dark:bg-gray-800;
+}
+
+/* Buttons */
+.admin-btn {
+  @apply bg-wsu text-white px-4 py-2 rounded hover:bg-wsu-light transition;
+}
+
+/* Form inputs */
+.admin-input {
+  @apply w-full p-2 border rounded mb-4;
+}
+
+.admin-textarea {
+  @apply w-full p-2 border rounded mb-4 min-h-[80px];
+}

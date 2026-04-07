@@ -11,15 +11,18 @@ datasource db {
 }
 
 model Post {
-  id     Int      @id @default(autoincrement())
-  urlId  String   @unique
-  title  String
-  date   DateTime @default(now())
-  views  Int      @default(0)
-  active Boolean  @default(true)
-  Likes  Like[]
-  // Incomplete
+  id          Int      @id @default(autoincrement())
+  urlId       String   @unique
+  title       String
+  description String
+  content     String
+  tags        String
+  imageUrl    String
+  active      Boolean  @default(true)
+  date        DateTime @default(now())
+  likes       Like[] 
 }
+
 
 model Like {
   postId Int
@@ -28,3 +31,29 @@ model Like {
 
   @@id([postId, userIP])
 }
+
+/*
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Post {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  content     String
+  tags        String
+  imageUrl    String
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+*/
