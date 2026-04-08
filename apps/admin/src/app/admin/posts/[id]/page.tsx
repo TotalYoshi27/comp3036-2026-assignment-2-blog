@@ -87,7 +87,7 @@ export default async function EditPage({
 }
 */
 
-
+/* - Best one so far
 import PostForm from "../../components/PostForm";
 
 export default async function EditPage({
@@ -121,6 +121,33 @@ export default async function EditPage({
           tags: post.tags,
           imageUrl: post.imageUrl,
         }}
+      />
+    </main>
+  );
+}
+*/
+
+import PostForm from "../../components/PostForm";
+import { PrismaClient } from "@prisma/client";
+
+const prisma = new PrismaClient();
+
+export default async function EditPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+
+  const post = await prisma.post.findUnique({
+    where: { id: Number(id) },
+  });
+
+  if (!post) return <p>Post not found</p>;
+
+  return (
+    <main>
+      <h1>Edit Post</h1>
+      <PostForm
+        action={`/api/posts/${post.id}`}
+        method="POST"
+        initialData={post}
       />
     </main>
   );

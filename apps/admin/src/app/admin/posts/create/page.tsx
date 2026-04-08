@@ -44,6 +44,7 @@ export default function CreatePage() {
 }
   */
 
+/* - Best one so far
 import { isLoggedIn } from "../../../../utils/auth";
 import { redirect } from "next/dist/client/components/navigation";
 import PostForm from "../../components/PostForm";
@@ -60,6 +61,18 @@ export default async function CreatePage() {
       <h1 className="admin-title" style={{ fontSize: "40px" }}>Create Post</h1>
 
       <PostForm action="/api/posts" />
+    </main>
+  );
+}
+*/
+
+import PostForm from "../../components/PostForm";
+
+export default function CreatePage() {
+  return (
+    <main>
+      <h1>Create Post</h1>
+      <PostForm action="/api/posts" method="POST" />
     </main>
   );
 }
