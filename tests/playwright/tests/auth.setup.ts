@@ -14,7 +14,7 @@ setup(
     const content = {
       cookies: [
         {
-          name: "password",
+          name: "auth_token",
           value: "123",
           domain: "localhost",
           secure: false,
@@ -28,7 +28,6 @@ setup(
     fs.writeFileSync(authFile, JSON.stringify(content, null, 2));
   },
 );
-
 ////////////////////////////////////////////////////////
 // Authentication for Assignment 3
 // Uncomment once you start working on the assignment 3

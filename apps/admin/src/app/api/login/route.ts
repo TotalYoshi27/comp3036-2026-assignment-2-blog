@@ -1,24 +1,19 @@
-import { cookies } from "next/headers";
+import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
   const formData = await request.formData();
   const password = formData.get("password");
 
-  if (password === "password") {
-    // Set auth cookie
-    (await cookies()).set("auth_token", "logged_in", {
+  if (password === "123") {
+    const res = NextResponse.redirect(new URL("/", request.url));
+
+    res.cookies.set("auth_token", "123", {
       httpOnly: true,
       path: "/",
     });
 
-    return new Response(null, {
-      status: 302,
-      headers: {
-        Location: "/admin/posts",
-      },
-    });
+    return res;
   }
 
-  // Wrong password
-  return new Response("Invalid password", { status: 401 });
+  return new Response("Invalid", { status: 401 });
 }

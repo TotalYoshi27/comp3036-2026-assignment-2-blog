@@ -1,7 +1,9 @@
-/* - Best one so far
+
 "use client";
 
-import { useState, useRef } from "react";
+import ReactMarkdown from "react-markdown";
+import { useState, useRef, useEffect } from "react";
+import remarkGfm from "remark-gfm";
 
 type Post = {
   title: string;
@@ -9,6 +11,7 @@ type Post = {
   content: string;
   tags: string;
   imageUrl: string;
+  category?: string;
 };
 
 export default function PostForm({
@@ -18,77 +21,111 @@ export default function PostForm({
   initialData?: Post;
   action: string;
 }) {
-  const [form, setForm] = useState<Post>({
-    title: initialData?.title || "",
-    description: initialData?.description || "",
-    content: initialData?.content || "",
-    tags: initialData?.tags || "",
-    imageUrl: initialData?.imageUrl || "",
+  const [form, setForm] = useState({
+    title: "",
+    description: "",
+    content: "",
+    tags: "",
+    imageUrl: "",
+    category: "",
   });
 
   const [errors, setErrors] = useState<string[]>([]);
   const [preview, setPreview] = useState(false);
+  const [success, setSuccess] = useState("");
+
+  useEffect(() => {
+    if (initialData) {
+      setForm({
+        title: initialData.title,
+        description: initialData.description,
+        content: initialData.content,
+        tags: initialData.tags,
+        imageUrl: initialData.imageUrl,
+        category: initialData.category || "",
+      });
+    }
+  }, [initialData]);
 
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const cursorPos = useRef<number>(0);
 
-  // 🧪 VALIDATION
   function validate() {
     const errs: string[] = [];
 
     if (!form.title.trim()) errs.push("Title is required");
-    if (!form.description.trim()) errs.push("Description is required");
-    if (form.description.length > 200)
-      errs.push("Description must be under 200 characters");
-    if (!form.content.trim()) errs.push("Content is required");
-    if (!form.imageUrl.trim()) errs.push("Image URL is required");
 
-    try {
-      new URL(form.imageUrl);
-    } catch {
-      errs.push("Image URL must be valid");
+    if (!form.description.trim()) {
+      errs.push("Description is required");
+    } else if (form.description.length > 200) {
+      errs.push("Description is too long. Maximum is 200 characters");
+    }
+
+    if (!form.content.trim()) errs.push("Content is required");
+
+    if (!form.imageUrl.trim()) {
+      errs.push("Image URL is required");
+    } else {
+      try {
+        new URL(form.imageUrl);
+      } catch {
+        errs.push("This is not a valid URL");
+      }
+    }
+
+    if (!form.tags.trim()) {
+      errs.push("At least one tag is required");
     }
 
     setErrors(errs);
     return errs.length === 0;
   }
 
-  // 📝 HANDLE CHANGE
-  function handleChange(e: React.ChangeEvent<any>) {
+  function handleChange(
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
 
-  // 🔍 PREVIEW TOGGLE
   function togglePreview() {
     if (!preview && textareaRef.current) {
-      cursorPos.current = textareaRef.current.selectionStart;
+      cursorPos.current = textareaRef.current.selectionStart || 0;
     }
 
-    setPreview(!preview);
-
-    // restore cursor when closing
-    setTimeout(() => {
-      if (textareaRef.current && !preview) {
-        textareaRef.current.focus();
-        textareaRef.current.setSelectionRange(
-          cursorPos.current,
-          cursorPos.current
-        );
-      }
-    }, 0);
+    setPreview((prev) => !prev);
   }
 
-  // 🚀 SUBMIT
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
     if (!validate()) {
-      e.preventDefault();
+      setSuccess("");
+      return;
+    }
+
+    const res = await fetch(action, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(form),
+    });
+
+    if (res.ok) {
+      setErrors([]);
+      setSuccess("Post updated successfully");
+    } else {
+      setSuccess("");
+      setErrors(["Failed to save"]);
     }
   }
 
   return (
-   <form method="POST" action={action} onSubmit={handleSubmit} className="p-8 max-w-xl mx-auto font-sans">
+    <form onSubmit={handleSubmit} className="p-8 max-w-xl mx-auto space-y-4">
+
       {errors.length > 0 && (
-        <div className="text-red-600 mb-4">
+        <div className="text-red-600">
+          <p>Please fix the errors before saving</p>
           <ul>
             {errors.map((e, i) => (
               <li key={i}>{e}</li>
@@ -97,125 +134,92 @@ export default function PostForm({
         </div>
       )}
 
+      {success && <p className="text-green-600">{success}</p>}
+
+      <label htmlFor="title">Title</label>
       <input
+        id="title"
         name="title"
-        placeholder="Title"
         value={form.title}
         onChange={handleChange}
-        className="admin-input text-xl font-semibold"
+        className="admin-input"
       />
 
+      <label htmlFor="category">Category</label>
+      <input
+        id="category"
+        name="category"
+        value={form.category}
+        onChange={handleChange}
+        className="admin-input"
+      />
+
+      <label htmlFor="description">Description</label>
+
+      {!preview ? (
+        <textarea
+          id="description"
+          name="description"
+          value={form.description}
+          onChange={handleChange}
+          className="admin-textarea"
+        />
+      ) : (
+        <div data-testid="content-preview" className="border p-4 rounded">
+          <ReactMarkdown remarkPlugins={[remarkGfm]}>
+            {form.description}
+          </ReactMarkdown>
+        </div>
+      )}
+
+      <button type="button" onClick={togglePreview} className="admin-btn">
+        {preview ? "Close Preview" : "Preview"}
+      </button>
+
+      <label htmlFor="content">Content</label>
       <textarea
-        name="description"
-        placeholder="Description"
-        maxLength={200}
-        value={form.description}
+        id="content"
+        name="content"
+        ref={textareaRef}
+        value={form.content}
         onChange={handleChange}
         className="admin-textarea"
       />
 
-      <button type="button" onClick={togglePreview} className="admin-btn mb-4">
-        {preview ? "Close Preview" : "Preview"}
-      </button>
-
-      {!preview ? (
-        <textarea
-          ref={textareaRef}
-          name="content"
-          placeholder="Content (Markdown)"
-          value={form.content}
-          onChange={handleChange}
-          className="admin-textarea min-h-[150px]"
-        />
-      ) : (
-        <div className="border p-4 mb-4 bg-gray-100 dark:bg-gray-700 rounded">
-          <pre>{form.content}</pre>
-        </div>
-      )}
-
+      <label htmlFor="tags">Tags</label>
       <input
+        id="tags"
         name="tags"
-        placeholder="tag1, tag2"
         value={form.tags}
         onChange={handleChange}
         className="admin-input"
       />
 
+      <label htmlFor="imageUrl">Image URL</label>
       <input
+        id="imageUrl"
         name="imageUrl"
-        placeholder="Image URL"
         value={form.imageUrl}
         onChange={handleChange}
         className="admin-input"
       />
 
-      {form.imageUrl && (
-        <img src={form.imageUrl} alt="preview" className="w-full max-h-80 object-cover mb-4 rounded" />
-      )}
+      <img
+        data-testid="image-preview"
+        src={form.imageUrl || "https://via.placeholder.com/150"}
+        alt="preview"
+        className="w-full max-h-80 object-cover rounded"
+      />
 
-      <button type="submit" className="admin-btn">Save</button>
-    </form>
-
-  );
-}
-  */
-/* - Best working version so far
-"use client";
-
-import { useState } from "react";
-
-interface PostFormProps {
-  action: string;
-  method: "POST" | "PUT";
-  initialData?: {
-    title: string;
-    description: string;
-    content: string;
-    tags?: string;
-    imageUrl: string;
-  };
-}
-
-export default function PostForm({ action, initialData }: PostFormProps) {
-  const [form, setForm] = useState({
-    title: initialData?.title || "",
-    description: initialData?.description || "",
-    content: initialData?.content || "",
-    tags: initialData?.tags || "",
-    imageUrl: initialData?.imageUrl || "",
-  });
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const res = await fetch(action, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    });
-
-    if (res.ok) {
-      alert("Saved successfully!");
-    } else {
-      alert("Error saving post");
-    }
-  };
-
-  return (
-    <form onSubmit={handleSubmit}>
-      <input name="title" placeholder="Title" value={form.title} onChange={handleChange} />
-      <input name="description" placeholder="Description" value={form.description} onChange={handleChange} />
-      <textarea name="content" placeholder="Content" value={form.content} onChange={handleChange} />
-      <input name="tags" placeholder="Tags" value={form.tags} onChange={handleChange} />
-      <input name="imageUrl" placeholder="Image URL" value={form.imageUrl} onChange={handleChange} />
-      <button type="submit">Save</button>
+      <button type="submit" className="admin-btn">
+        Save
+      </button>
     </form>
   );
 }
-*/
+
+
+/* - Database version - to be implemented in future update
 "use client";
 
 import { useState, useRef } from "react";
@@ -382,3 +386,4 @@ export default function PostForm({ action, method = "POST", initialData }: PostF
     </form>
   );
 }
+*/
