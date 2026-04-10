@@ -1,4 +1,3 @@
-
 "use client";
 
 import ReactMarkdown from "react-markdown";
@@ -46,6 +45,16 @@ export default function PostForm({
       });
     }
   }, [initialData]);
+
+  useEffect(() => {
+    if (!preview && textareaRef.current) {
+      textareaRef.current.focus();
+      textareaRef.current.setSelectionRange(
+        cursorPos.current,
+        cursorPos.current
+      );
+    }
+  }, [preview]);
 
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const cursorPos = useRef<number>(0);
@@ -172,11 +181,17 @@ export default function PostForm({
         </div>
       )}
 
-      <button type="button" onClick={togglePreview} className="admin-btn">
+      <button
+        type="button"
+        onClick={togglePreview}
+        className="admin-btn block"
+      >
         {preview ? "Close Preview" : "Preview"}
       </button>
 
-      <label htmlFor="content">Content</label>
+      <label htmlFor="content" className="block mt-2">
+        Content
+      </label>
       <textarea
         id="content"
         name="content"
