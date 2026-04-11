@@ -1,4 +1,4 @@
-import { isLoggedIn } from "../../../../utils/auth";
+import { isLoggedIn } from "../../../utils/auth";
 import { redirect } from "next/dist/client/components/navigation";
 import PostForm from "../../components/PostForm";
 

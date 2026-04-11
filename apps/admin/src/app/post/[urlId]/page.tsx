@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { posts } from "@repo/db/data";
-import PostForm from "../../admin/components/PostForm";
+import PostForm from "../../components/PostForm";
 
 export default async function PostPage({
   params,

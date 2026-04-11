@@ -164,22 +164,17 @@ export default function PostForm({
       />
 
       <label htmlFor="description">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        value={form.description}
+        onChange={handleChange}
+        className="admin-textarea"
+      />
 
-      {!preview ? (
-        <textarea
-          id="description"
-          name="description"
-          value={form.description}
-          onChange={handleChange}
-          className="admin-textarea"
-        />
-      ) : (
-        <div data-testid="content-preview" className="border p-4 rounded">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>
-            {form.description}
-          </ReactMarkdown>
-        </div>
-      )}
+      <label htmlFor="content" className="block mt-2">
+        Content
+      </label>
 
       <button
         type="button"
@@ -189,17 +184,26 @@ export default function PostForm({
         {preview ? "Close Preview" : "Preview"}
       </button>
 
-      <label htmlFor="content" className="block mt-2">
-        Content
-      </label>
-      <textarea
-        id="content"
-        name="content"
-        ref={textareaRef}
-        value={form.content}
-        onChange={handleChange}
-        className="admin-textarea"
-      />
+      {!preview ? (
+        <textarea
+          id="content"
+          name="content"
+          ref={textareaRef}
+          value={form.content}
+          onChange={handleChange}
+          className="admin-textarea"
+        />
+      ) : (
+        <div
+          data-testid="content-preview"
+          data-test-id="content-preview"
+          className="border p-4 rounded"
+        >
+          <ReactMarkdown remarkPlugins={[remarkGfm]}>
+            {form.content}
+          </ReactMarkdown>
+        </div>
+      )}
 
       <label htmlFor="tags">Tags</label>
       <input
@@ -221,6 +225,7 @@ export default function PostForm({
 
       <img
         data-testid="image-preview"
+        data-test-id="image-preview"
         src={form.imageUrl || "https://via.placeholder.com/150"}
         alt="preview"
         className="w-full max-h-80 object-cover rounded"
