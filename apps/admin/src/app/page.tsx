@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import PostList from "./components/PostList";
 
 export default async function Home() {
+  // Check if user is logged in by looking for auth token cookie
   const loggedIn = (await cookies()).has("auth_token");
 
   if (!loggedIn) {

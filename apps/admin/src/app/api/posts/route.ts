@@ -12,7 +12,7 @@ function generateUrlId(title: string) {
 }
 export async function POST(req: Request) {
   const body = await req.json();
-  const { title, description, content, tags, imageUrl } = body;
+  const { title, description, content, tags, imageUrl, category } = body;
 
   if (!title || !description || !content || !imageUrl) {
     return new Response("Missing fields", { status: 400 });
@@ -20,7 +20,7 @@ export async function POST(req: Request) {
 
   let urlId = generateUrlId(title);
 
-  // Ensure uniqueness
+  // Ensure unique url
   while (await prisma.post.findUnique({ where: { urlId } })) {
     urlId = generateUrlId(title);
   }
@@ -32,6 +32,7 @@ export async function POST(req: Request) {
       content,
       tags: tags || "",
       imageUrl,
+      category: category ?? "", 
       urlId,
       active: true,
     },

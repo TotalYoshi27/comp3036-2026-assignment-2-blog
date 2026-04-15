@@ -5,13 +5,27 @@ import { posts } from "@repo/db/data";
 import Link from "next/link";
 
 export default function PostList() {
+  // [current value, function update] = start as empty string
+  // State for filters
+  
+  // Store search input
   const [query, setQuery] = useState("");
+  // Store slected tag
   const [tag, setTag] = useState("");
+  // Store date filter input
   const [date, setDate] = useState("");
+  // Store how results are sorted
   const [sort, setSort] = useState("");
+  // Store active status filter
   const [active, setActive] = useState("");
 
-  let filtered = [...posts].sort(
+  // Store current state of post
+  const [postState, setPostState] = useState(posts);
+
+  // Store status message
+  const [statusMessage, setStatusMessage] = useState("");
+
+  let filtered = [...postState].sort(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
   );
 
@@ -34,13 +48,22 @@ export default function PostList() {
 
   // Filter by date
   if (date.length === 8) {
-    const day = date.slice(0, 2);
-    const month = date.slice(2, 4);
-    const year = date.slice(4, 8);
+    const day = Number(date.slice(0, 2));
+    const month = Number(date.slice(2, 4)) - 1;
+    const year = Number(date.slice(4, 8));
 
-    const filterDate = new Date(`${year}-${month}-${day}`);
+    const filterDate = new Date(year, month, day);
+    filterDate.setHours(0, 0, 0, 0); // normalise to remove time
 
-    filtered = filtered.filter((p) => new Date(p.date) >= filterDate);
+    // filter if the post date matches the filtered date
+    filtered = filtered.filter((p) => {
+      const postDate =
+        p.date instanceof Date ? p.date : new Date(p.date);
+
+      postDate.setHours(0, 0, 0, 0); // normalise to remove time
+
+      return postDate >= filterDate; // keep post date that is AFTER or ON the filter date
+    });
   }
 
   // Filter by activity status
@@ -63,6 +86,31 @@ export default function PostList() {
     filtered.sort(
       (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
     );
+  }
+
+  function toggleActive(id: number) {
+    setPostState((prev) => {
+      const updated = prev.map((p) =>
+        // check if the post we clicked 
+        // if so copy post data change state, else unchanged
+        p.id === id ? { ...p, active: !p.active } : p
+      );
+
+      const changedPost = updated.find((p) => p.id === id);
+
+      if (changedPost) {
+        setStatusMessage(
+          changedPost.active
+            ? "Post set to active"
+            : "Post set to inactive"
+        );
+
+        // clear after 3 seconds
+        setTimeout(() => setStatusMessage(""), 3000);
+      }
+
+      return updated;
+    });
   }
 
   return (
@@ -102,9 +150,7 @@ export default function PostList() {
 
         <label className="flex flex-col">
           Filter by Date Created:
-          <p>
-            (DDMMYYYY):
-          </p>
+          <p>(DDMMYYYY):</p>
           <input
             className="admin-input"
             value={date}
@@ -139,6 +185,10 @@ export default function PostList() {
             <option value="false">Inactive</option>
           </select>
         </label>
+
+        {statusMessage && (
+          <p className="text-green-600 mb-4">{statusMessage}</p>
+        )}
       </div>
 
       <div className="space-y-4">
@@ -176,9 +226,7 @@ export default function PostList() {
 
               <button
                 className="admin-btn mt-2"
-                onClick={() =>
-                  alert(`Post is ${p.active ? "Active" : "Inactive"}`)
-                }
+                onClick={() => toggleActive(p.id)}
               >
                 {p.active ? "Active" : "Inactive"}
               </button>

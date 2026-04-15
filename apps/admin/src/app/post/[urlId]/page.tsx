@@ -8,7 +8,8 @@ export default async function PostPage({
   params: Promise<{ urlId: string }>;
 }) {
   const { urlId } = await params;
-
+  
+  // Check if user is logged in by looking for auth token cookie
   const loggedIn = (await cookies()).has("auth_token");
 
   if (!loggedIn) {

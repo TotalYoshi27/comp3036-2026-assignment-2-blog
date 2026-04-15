@@ -4,6 +4,7 @@ import ReactMarkdown from "react-markdown";
 import { useState, useRef, useEffect } from "react";
 import remarkGfm from "remark-gfm";
 
+// props type for post form component
 type Post = {
   title: string;
   description: string;
@@ -20,6 +21,7 @@ export default function PostForm({
   initialData?: Post;
   action: string;
 }) {
+  // Stores form input values
   const [form, setForm] = useState({
     title: "",
     description: "",
@@ -28,11 +30,15 @@ export default function PostForm({
     imageUrl: "",
     category: "",
   });
-
+  // Stores validation errors
   const [errors, setErrors] = useState<string[]>([]);
+  // Toggles markdown preview
   const [preview, setPreview] = useState(false);
+  // Shows success message
   const [success, setSuccess] = useState("");
 
+  // Used when editing post, pre-fills form with existing data
+  // Runs when initialData changes (e.g. when loading post to edit)
   useEffect(() => {
     if (initialData) {
       setForm({
@@ -46,12 +52,14 @@ export default function PostForm({
     }
   }, [initialData]);
 
+  // Sets current cursor position in context
+  // Runs when opening/closing preview
   useEffect(() => {
     if (!preview && textareaRef.current) {
       textareaRef.current.focus();
       textareaRef.current.setSelectionRange(
-        cursorPos.current,
-        cursorPos.current
+        cursorPos.current, // starting position of cursor
+        cursorPos.current // ending position of cursor (same as start for no selection)
       );
     }
   }, [preview]);
@@ -96,6 +104,7 @@ export default function PostForm({
     setForm({ ...form, [e.target.name]: e.target.value });
   }
 
+  // Save cursor position when switching between text area and markdown preview
   function togglePreview() {
     if (!preview && textareaRef.current) {
       cursorPos.current = textareaRef.current.selectionStart || 0;
@@ -125,7 +134,7 @@ export default function PostForm({
       setSuccess("Post updated successfully");
     } else {
       setSuccess("");
-      setErrors(["Failed to save"]);
+      setErrors(["Failed to create post"]);
     }
   }
 
@@ -181,9 +190,11 @@ export default function PostForm({
         onClick={togglePreview}
         className="admin-btn block"
       >
-        {preview ? "Close Preview" : "Preview"}
+        {/* Switch preview mode on or off */}
+        {preview ? "Close Preview" : "Preview"} 
       </button>
 
+      {/* If preview off, user can edit content, else show rendered markdown preview*/}
       {!preview ? (
         <textarea
           id="content"
