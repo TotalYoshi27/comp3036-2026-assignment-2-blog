@@ -17,11 +17,28 @@ export async function POST(
     return new NextResponse("Missing fields", { status: 400 });
   }
 
-  // Update post with new data
-  const updatedPost = await prisma.post.update({
-    where: { id: Number(id) },
-    data: { title, description, content, tags: tags || "", imageUrl, category },
-  });
+  try {
+    // Update post with new data
+    const updatedPost = await prisma.post.update({
+      where: { id: Number(id) },
+      data: {
+        title,
+        description,
+        content,
+        tags: tags || "",
+        imageUrl,
+        category,
+      },
+    });
 
-  return NextResponse.json(updatedPost);
+    return NextResponse.json(updatedPost);
+  } catch (error: any) {
+    // Handle Prisma "record not found"
+    if (error.code === "P2025") {
+      return new NextResponse("Post not found", { status: 404 });
+    }
+
+    console.error(error);
+    return new NextResponse("Server error", { status: 500 });
+  }
 }

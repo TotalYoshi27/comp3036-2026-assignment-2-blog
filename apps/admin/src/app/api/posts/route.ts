@@ -18,12 +18,14 @@ export async function POST(req: Request) {
     return new Response("Missing fields", { status: 400 });
   }
 
-  let urlId = generateUrlId(title);
+  let counter = 1;
+  let baseUrlId = generateUrlId(title);
+  let urlId = baseUrlId;
 
-  // Ensure unique url
   while (await prisma.post.findUnique({ where: { urlId } })) {
-    urlId = generateUrlId(title);
+    urlId = `${baseUrlId}-${counter++}`;
   }
+
 
   const post = await prisma.post.create({
     data: {
