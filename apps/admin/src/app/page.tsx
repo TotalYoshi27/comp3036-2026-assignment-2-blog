@@ -1,22 +1,28 @@
-import { posts } from "@repo/db/data";
-import { isLoggedIn } from "../utils/auth";
-import styles from "./page.module.css";
+import { cookies } from "next/headers";
+import PostList from "./components/PostList";
+
 export default async function Home() {
-  // use the is logged in function to check if user is authorised
-  // we will use the cookie based approach
-  const loggedIn = await isLoggedIn();
+  // Check if user is logged in by looking for auth token cookie
+  const loggedIn = (await cookies()).has("auth_token");
 
   if (!loggedIn) {
-    return <main>Not logged in</main>;
-  } else {
     return (
-      <main className={styles.main}>
-        <ul>
-          {posts.map((p) => (
-            <li key={p.id}>{p.title}</li>
-          ))}
-        </ul>
+      <main>
+        <h1 className="admin-title" style={{ fontSize: "40px" }}>Admin Login</h1>
+        <p className="admin-title" style={{ fontSize: "20px" }}>Sign in to your account</p>
+
+        <form action="/api/login" method="POST">
+          <label htmlFor="password">Password</label>
+          <input id="password" name="password" type="password" />
+          <button type="submit">Sign In</button>
+        </form>
       </main>
     );
   }
+
+  return (
+    <main>
+      <PostList />
+    </main>
+  );
 }

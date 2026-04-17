@@ -3,6 +3,7 @@
 import { posts } from "@repo/db/data";
 import Link from "next/link";
 import { useState, useEffect, use } from "react";
+import ReactMarkdown from "react-markdown";
 
 export default function Page({ params }: { params: Promise<{ urlId: string }> }) {
   const { urlId } = use(params);
@@ -61,11 +62,9 @@ export default function Page({ params }: { params: Promise<{ urlId: string }> })
         {likes} likes
       </button>
 
-      <div
-        data-test-id="content-markdown"
-        className="prose mt-6"
-        dangerouslySetInnerHTML={{ __html: post.content }}
-      />
+      <div data-test-id="content-markdown" className="prose mt-6">
+        <ReactMarkdown>{post.content}</ReactMarkdown>
+      </div>
     </div>
   );
 }
