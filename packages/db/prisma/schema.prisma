@@ -11,11 +11,11 @@ model Post {
   id          Int      @id @default(autoincrement())
   urlId       String   @unique
   title       String
+  category    String
   description String
   content     String
   tags        String
   imageUrl    String
-  category    String?
   active      Boolean  @default(true)
   date        DateTime @default(now())
   likes       Like[]

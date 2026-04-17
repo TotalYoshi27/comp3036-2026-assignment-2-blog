@@ -11,7 +11,7 @@ type Post = {
   content: string;
   tags: string;
   imageUrl: string;
-  category?: string;
+  category: string;
 };
 
 export default function PostForm({
@@ -47,7 +47,7 @@ export default function PostForm({
         content: initialData.content,
         tags: initialData.tags,
         imageUrl: initialData.imageUrl,
-        category: initialData.category || "",
+        category: initialData.category,
       });
     }
   }, [initialData]);

@@ -13,7 +13,7 @@ export async function POST(
   const body = await request.json();
   const { title, description, content, tags, imageUrl, category } = body;
 
-  if (!title || !description || !content || !imageUrl) {
+  if (!title || !description || !content || !imageUrl || !category) {
     return new NextResponse("Missing fields", { status: 400 });
   }
 
