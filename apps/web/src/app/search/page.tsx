@@ -1,5 +1,5 @@
 import { Main } from "@/components/Main";
-import { posts, Post } from "@repo/db/data";
+import { posts, MockPost } from "@repo/db/data";
 
 export default async function Page({
   searchParams,
@@ -10,7 +10,7 @@ export default async function Page({
 
   const query = (q || "").toLowerCase();
 
-  const filteredPosts: Post[] = posts.filter((post) => {
+  const filteredPosts: MockPost[] = posts.filter((post) => {
     if (!post.active) return false;
 
     return (

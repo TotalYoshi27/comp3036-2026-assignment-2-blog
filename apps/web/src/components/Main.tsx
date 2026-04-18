@@ -1,11 +1,11 @@
-import type { Post } from "@repo/db/data";
+import type { MockPost } from "@repo/db/data";
 import Link from "next/link";
 
 export function Main({
   posts,
   className,
 }: {
-  posts: Post[];
+  posts: MockPost[];
   className?: string;
 }) {
   return (
