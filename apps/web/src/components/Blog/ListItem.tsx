@@ -1,4 +1,4 @@
-import type { Post } from "@repo/db/data";
+import type { MockPost } from "@repo/db/data";
 /*
 export function BlogListItem({ post }: { post: Post }) {
   return (
@@ -15,7 +15,7 @@ export function BlogListItem({ post }: { post: Post }) {
 
 import Link from "next/link";
 
-export function BlogListItem({ post }: { post: Post }) {
+export function BlogListItem({ post }: { post: MockPost }) {
   return (
     <article data-test-id={`blog-post-${post.id}`}>
       <Link href={`/post/${post.urlId}`}>

@@ -1,8 +1,8 @@
-import type { Post } from "@repo/db/data";
+import type { MockPost } from "@repo/db/data";
 import Link from "next/link";
 
 type BlogListProps = {
-  posts: Post[];
+  posts: MockPost[];
 };
 
 export default function BlogList({ posts }: BlogListProps) {
