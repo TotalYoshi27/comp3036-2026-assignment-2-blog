@@ -1,4 +1,4 @@
-import { type Post } from "@repo/db/data";
+import type { Post } from "@prisma/client";
 import { tags } from "../../functions/tags";
 import { LinkList } from "./LinkList";
 import Link from "next/link";

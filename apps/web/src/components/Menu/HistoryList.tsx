@@ -1,5 +1,5 @@
 import { history } from "@/functions/history";
-import { type Post } from "@repo/db/data";
+import type { Post } from "@prisma/client";
 
 const months = [
   "",
