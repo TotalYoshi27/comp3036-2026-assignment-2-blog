@@ -151,6 +151,7 @@ export default function PostList({ posts }: { posts: Post[] }) {
       </h1>
 
       <form action="/api/logout" method="POST" className="mb-4">
+        <input type="hidden" name="_method" value="DELETE" />
         <button type="submit" className="admin-btn text-xl">
           Logout
         </button>

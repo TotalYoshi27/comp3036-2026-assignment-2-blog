@@ -52,7 +52,7 @@ importers:
         specifier: workspace:*
         version: link:../../packages/utils
       jsonwebtoken:
-        specifier: ^9.0.2
+        specifier: ^9.0.3
         version: 9.0.3
       marked:
         specifier: ^15.0.6
