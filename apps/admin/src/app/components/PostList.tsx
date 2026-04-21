@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { posts } from "@repo/db/data";
+//import { MockPost, posts } from "@repo/db/data";
+import { Post } from "@prisma/client";
 import Link from "next/link";
 
-export default function PostList() {
+
+export default function PostList({ posts }: { posts: Post[] }) {
   // [current value, function update] = start as empty string
   // State for filters
   
@@ -20,13 +22,27 @@ export default function PostList() {
   const [active, setActive] = useState("");
 
   // Store current state of post
-  const [postState, setPostState] = useState(posts);
+  //const [postState, setPostState] = useState(posts);
 
   // Store status message
   const [statusMessage, setStatusMessage] = useState("");
 
+  /*
   let filtered = [...postState].sort(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+  );
+  */
+ /*
+ let filtered = [...postState].sort((a, b) => {
+    // then sort by date
+    return new Date(b.date).getTime() - new Date(a.date).getTime();
+  });
+  */
+ let filtered = [...posts];
+ console.log(
+    "FIRST POST:",
+    filtered[0]?.id,
+    filtered[0]?.active
   );
 
   // Filter by content/title
@@ -88,6 +104,7 @@ export default function PostList() {
     );
   }
 
+  /*
   function toggleActive(id: number) {
     setPostState((prev) => {
       const updated = prev.map((p) =>
@@ -112,6 +129,20 @@ export default function PostList() {
       return updated;
     });
   }
+
+  */
+
+  async function toggleActive(id: number) {
+    await fetch("/api/posts/toggle", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id }),
+    });
+
+    // force refresh so UI matches DB
+    window.location.reload();
+  }
+
 
   return (
     <main className="p-8 font-sans">
@@ -225,6 +256,7 @@ export default function PostList() {
               <p>{p.category}</p>
 
               <button
+                data-test-id={`toggle-${p.id}`}
                 className="admin-btn mt-2"
                 onClick={() => toggleActive(p.id)}
               >
