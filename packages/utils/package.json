@@ -21,7 +21,8 @@
     },
     "./url": {
       "types": "./src/url.ts",
-      "default": "./dist/url.js"
+      "import": "./dist/url.js",
+      "require": "./dist/url.cjs"
     }
   },
   "devDependencies": {
