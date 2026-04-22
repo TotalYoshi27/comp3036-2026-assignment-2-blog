@@ -52,9 +52,9 @@ const prisma = new PrismaClient();
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  context: { params: { id: string } }
 ) {
-  const { id } = await params;
+  const { id } = context.params;
 
   const body = await request.json();
   const { title, description, content, tags, imageUrl, category } = body;
