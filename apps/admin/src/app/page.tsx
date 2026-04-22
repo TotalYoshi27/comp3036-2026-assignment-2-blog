@@ -95,6 +95,8 @@ export default async function Home() {
           Admin Login
         </h1>
 
+        <p>Sign in to your account</p>
+
         <form action="/api/auth" method="POST">
           <label htmlFor="password">Password</label>
           <input id="password" name="password" type="password" />
