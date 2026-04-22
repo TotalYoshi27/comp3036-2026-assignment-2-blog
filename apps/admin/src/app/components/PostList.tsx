@@ -38,11 +38,8 @@ export default function PostList({ posts }: { posts: Post[] }) {
     return new Date(b.date).getTime() - new Date(a.date).getTime();
   });
   */
- let filtered = [...posts];
- console.log(
-    "FIRST POST:",
-    filtered[0]?.id,
-    filtered[0]?.active
+ let filtered = [...posts].sort(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
   );
 
   // Filter by content/title
