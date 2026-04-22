@@ -44,7 +44,6 @@ export async function POST(
   }
 }
   */
-
 import { PrismaClient } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -52,9 +51,9 @@ const prisma = new PrismaClient();
 
 export async function POST(
   request: NextRequest,
-  context: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  const { id } = context.params;
+  const { id } = await params;
 
   const body = await request.json();
   const { title, description, content, tags, imageUrl, category } = body;
@@ -65,7 +64,7 @@ export async function POST(
 
   try {
     const updatedPost = await prisma.post.update({
-      where: { id:  Number(id) },
+      where: { id: Number(id) },
       data: {
         title,
         description,
