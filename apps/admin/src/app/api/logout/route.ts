@@ -15,3 +15,16 @@ export async function POST() {
   });
 }
 */
+
+import { NextResponse } from "next/server";
+
+export async function POST(req: Request) {
+  const res = NextResponse.redirect(new URL("/", req.url));
+
+  res.cookies.set("auth_token", "", {
+    expires: new Date(0), // delete cookie
+    path: "/",
+  });
+
+  return res;
+}
