@@ -8,7 +8,9 @@
     ],
     "types": ["@vitest/browser/providers/playwright"],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@repo/utils": ["../../packages/utils/src"],
+      "@repo/utils/*": ["../../packages/utils/src/*"]
     }
   },
   "include": [
