@@ -104,7 +104,7 @@ export async function POST(req: Request) {
   const token = jwt.sign(
     { user: "admin" },
     SECRET,
-    { expiresIn: "1h" }
+    { expiresIn: "14d" }
   );
 
   const res = NextResponse.redirect(new URL("/", req.url));
