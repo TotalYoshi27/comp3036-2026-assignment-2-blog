@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-//import { MockPost, posts } from "@repo/db/data";
 import { Post } from "@prisma/client";
 import Link from "next/link";
 
@@ -22,23 +21,12 @@ export default function PostList({ posts }: { posts: Post[] }) {
   const [active, setActive] = useState("");
 
   // Store current state of post
-  //const [postState, setPostState] = useState(posts);
+  const [postState, setPostState] = useState(posts);
 
   // Store status message
   const [statusMessage, setStatusMessage] = useState("");
 
-  /*
-  let filtered = [...postState].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  );
-  */
- /*
- let filtered = [...postState].sort((a, b) => {
-    // then sort by date
-    return new Date(b.date).getTime() - new Date(a.date).getTime();
-  });
-  */
- let filtered = [...posts].sort(
+ let filtered = [...postState].sort(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
   );
 
@@ -129,6 +117,7 @@ export default function PostList({ posts }: { posts: Post[] }) {
 
   */
 
+  /* New Version
   async function toggleActive(id: number) {
     await fetch("/api/posts/toggle", {
       method: "POST",
@@ -139,7 +128,23 @@ export default function PostList({ posts }: { posts: Post[] }) {
     // force refresh so UI matches DB
     window.location.reload();
   }
+  */
 
+  async function toggleActive(id: number) {
+    // 1. update DB
+    await fetch("/api/posts/toggle", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id }),
+    });
+
+    // 2. update UI instantly (OLD behaviour restored)
+    setPostState((prev) =>
+      prev.map((p) =>
+        p.id === id ? { ...p, active: !p.active } : p
+      )
+    );
+  }
 
   return (
     <main className="p-8 font-sans">
