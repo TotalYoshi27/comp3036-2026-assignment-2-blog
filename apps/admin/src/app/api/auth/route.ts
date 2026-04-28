@@ -25,8 +25,8 @@ export async function POST(req: Request) {
   const token = jwt.sign(
     { user: "admin" },
     SECRET,
-    { expiresIn: "14d" } 
-    // Change to 1 hr for more security, set at 14 days to prevent playwright tests failing if left logged in more than 1hr
+    { expiresIn: "1hr" } 
+    // Change to 1hr for more security, set at 14d days to prevent playwright tests failing if left logged in more than 1hr
   );
 
   const res = NextResponse.redirect(new URL("/", req.url));
