@@ -27,6 +27,10 @@ export async function POST(req: Request) {
     SECRET,
     { expiresIn: "1hr" } 
     // Change to 1hr for more security, set at 14d days to prevent playwright tests failing if left logged in more than 1hr
+    /* What if I just did this
+    expiresIn: process.env.NODE_ENV === "test" ? "14d" : "1h", // This works so that when in browser it expires in 1hr but when running tests it expires in 14d
+    - What I have currently is ok according to sir, just remember to logout before class
+    */
   );
 
   const res = NextResponse.redirect(new URL("/", req.url));
