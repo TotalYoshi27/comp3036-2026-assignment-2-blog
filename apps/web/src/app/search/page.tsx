@@ -1,5 +1,4 @@
 import { Main } from "@/components/Main";
-import { posts, Post } from "@repo/db/data";
 import { prisma } from "@repo/db/prisma";
 
 export default async function Page({
@@ -9,16 +8,24 @@ export default async function Page({
 }) {
   const { q } = await searchParams;
 
-  const query = (q || "").toLowerCase();
-
-  const filteredPosts = await prisma.post.findMany({
+  const posts = await prisma.post.findMany({
     where: {
       active: true,
-      OR: [
-        { title: { contains: query } },
-        { description: { contains: query } },
-      ],
     },
+    include: {
+      _count: {
+        select: { likes: true },
+      },
+    },
+  });
+
+  const query = (q || "").toLowerCase();
+
+  const filteredPosts = posts.filter((post) => {
+    return (
+      post.title.toLowerCase().includes(query) ||
+      post.description.toLowerCase().includes(query)
+    );
   });
 
   return (
