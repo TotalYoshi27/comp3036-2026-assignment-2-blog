@@ -1,9 +1,6 @@
 import { cookies } from "next/headers";
-import { PrismaClient } from "@prisma/client";
 import PostForm from "../../components/PostForm";
-
-const prisma = new PrismaClient();
-
+import { prisma } from "@repo/db/prisma";
 export default async function PostPage({
   params,
 }: {

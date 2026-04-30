@@ -25,7 +25,7 @@ model Post {
 model Like {
   postId Int
   userIP String
-  Post   Post   @relation(fields: [postId], references: [id])
+  post   Post @relation(fields: [postId], references: [id], onDelete: Cascade)
 
   @@id([postId, userIP])
 }

@@ -1,6 +1,4 @@
-import { PrismaClient } from "@prisma/client";
-
-const prisma = new PrismaClient();
+import { prisma } from "@repo/db/prisma";
 
 export async function POST(request: Request) {
   const formData = await request.formData();
@@ -36,7 +34,7 @@ export async function POST(request: Request) {
         },
       });
     } catch {
-      // not liked → ignore
+      // not liked - ignore
     }
   }
 

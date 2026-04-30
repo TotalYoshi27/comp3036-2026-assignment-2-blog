@@ -1,10 +1,8 @@
 import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
 import { env } from "@repo/env/admin";
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "@repo/db/prisma";
 import PostList from "./components/PostList";
-
-const prisma = new PrismaClient();
 
 export default async function Home() {
   const token = (await cookies()).get("auth_token")?.value;
