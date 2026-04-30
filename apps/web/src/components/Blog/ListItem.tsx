@@ -1,7 +1,15 @@
-import type { MockPost } from "@repo/db/data";
+// import type { MockPost } from "@repo/db/data";
+import type { Post } from "@prisma/client";
+
 import Link from "next/link";
 
-export function BlogListItem({ post }: { post: MockPost }) {
+import type { Prisma } from "@prisma/client";
+
+type PostWithLikes = Prisma.PostGetPayload<{
+  include: { _count: { select: { likes: true } } };
+}>;
+
+export function BlogListItem({ post }: { post: PostWithLikes }) {
   return (
     <article data-test-id={`blog-post-${post.id}`}>
       <Link href={`/post/${post.urlId}`}>
@@ -25,7 +33,7 @@ export function BlogListItem({ post }: { post: MockPost }) {
       </p>
 
       <p>{post.views} views</p>
-      <p>{post.likes} likes</p>
+      <p>{post._count.likes} likes</p>
     </article>
   );
 }

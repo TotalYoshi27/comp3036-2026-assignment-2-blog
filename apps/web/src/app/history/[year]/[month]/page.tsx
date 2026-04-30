@@ -1,5 +1,6 @@
 import { Main } from "@/components/Main";
 import { posts } from "@repo/db/data";
+import { prisma } from "@repo/db/prisma";
 
 export default async function Page({
   params,
@@ -13,6 +14,7 @@ export default async function Page({
   const monthName = new Date(Number(year), monthNum - 1)
     .toLocaleString("en-US", { month: "long" });
 
+  /*
   const filteredPosts = posts.filter((post) => {
     if (!post.active) return false;
 
@@ -21,6 +23,16 @@ export default async function Page({
     const postMonth = (postDate.getMonth() + 1).toString();
 
     return postYear === year && postMonth === monthNum.toString();
+  });
+  */
+  const filteredPosts = await prisma.post.findMany({
+    where: {
+      active: true,
+      date: {
+        gte: new Date(`${year}-${month}-01`),
+        lt: new Date(`${year}-${Number(month) + 1}-01`),
+      },
+    },
   });
 
   return (

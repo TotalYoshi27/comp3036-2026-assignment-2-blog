@@ -32,7 +32,12 @@
     "./seed": {
       "types": "./src/seed.ts",
       "default": "./dist/seed.js"
+    },
+    "./prisma": {
+      "types": "./src/prisma.ts",
+      "default": "./dist/prisma.js"
     }
+
   },
   "dependencies": {
     "@repo/env": "workspace:*"

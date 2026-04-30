@@ -1,4 +1,4 @@
-export type MockPost = {
+export type Post = {
   id: number;
   urlId: string;
   title: string;
@@ -34,7 +34,7 @@ Hic vel totam vitae illo. Non aliquid explicabo necessitatibus unde.
 Sed exercitationem placeat consectetur nulla deserunt vel 
 iusto corrupti dicta laboris incididunt.`;
 
-export const posts: MockPost[] = [
+export const posts: Post[] = [
   {
     id: 1,
     title: "Boost your conversion rate",

@@ -1,8 +1,20 @@
-import type { MockPost } from "@repo/db/data";
+//import type { MockPost } from "@repo/db/data";
+import type { Post } from "@prisma/client";
 import Link from "next/link";
+import type { Prisma } from "@prisma/client";
+
+type PostWithLikes = Prisma.PostGetPayload<{
+  include: { _count: { select: { likes: true } } };
+}>;
+
+/*
+type BlogListProps = {
+  posts: Post[];
+};
+*/
 
 type BlogListProps = {
-  posts: MockPost[];
+  posts: PostWithLikes[];
 };
 
 export default function BlogList({ posts }: BlogListProps) {
@@ -42,7 +54,7 @@ export default function BlogList({ posts }: BlogListProps) {
           </p>
 
           <p>{post.views} views</p>
-          <p>{post.likes} likes</p>
+          <p>{post._count.likes} likes</p>
         </article>
       ))}
     </div>

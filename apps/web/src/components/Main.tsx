@@ -1,11 +1,16 @@
-import type { MockPost } from "@repo/db/data";
+// import type { MockPost } from "@repo/db/data";
+import type { Post, Prisma } from "@prisma/client";
 import Link from "next/link";
+
+type PostWithLikes = Prisma.PostGetPayload<{
+  include: { _count: { select: { likes: true } } };
+}>;
 
 export function Main({
   posts,
   className,
 }: {
-  posts: MockPost[];
+  posts: PostWithLikes[]
   className?: string;
 }) {
   return (
@@ -77,7 +82,7 @@ export function Main({
 
                   <div className="flex gap-4">
                     <span>{post.views} views</span>
-                    <span>{post.likes} likes</span>
+                    <span>{post._count.likes} likes</span>
                   </div>
                 </div>
               </div>

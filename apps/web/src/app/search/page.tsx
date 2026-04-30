@@ -1,5 +1,6 @@
 import { Main } from "@/components/Main";
-import { posts, MockPost } from "@repo/db/data";
+import { posts, Post } from "@repo/db/data";
+import { prisma } from "@repo/db/prisma";
 
 export default async function Page({
   searchParams,
@@ -10,13 +11,14 @@ export default async function Page({
 
   const query = (q || "").toLowerCase();
 
-  const filteredPosts: MockPost[] = posts.filter((post) => {
-    if (!post.active) return false;
-
-    return (
-      post.title.toLowerCase().includes(query) ||
-      post.description.toLowerCase().includes(query)
-    );
+  const filteredPosts = await prisma.post.findMany({
+    where: {
+      active: true,
+      OR: [
+        { title: { contains: query } },
+        { description: { contains: query } },
+      ],
+    },
   });
 
   return (

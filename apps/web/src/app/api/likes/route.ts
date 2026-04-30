@@ -40,6 +40,5 @@ export async function POST(request: Request) {
     }
   }
 
-  // 🔥 IMPORTANT: ensures proper reload for Playwright
   return Response.redirect(request.headers.get("referer")!, 303);
 }
