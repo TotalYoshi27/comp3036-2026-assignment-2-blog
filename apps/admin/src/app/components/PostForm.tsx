@@ -3,6 +3,7 @@
 import ReactMarkdown from "react-markdown";
 import { useState, useRef, useEffect } from "react";
 import remarkGfm from "remark-gfm";
+import Link from "next/link";
 
 // props type for post form component
 type Post = {

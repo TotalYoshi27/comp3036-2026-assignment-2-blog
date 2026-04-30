@@ -1,6 +1,8 @@
 import { cookies } from "next/headers";
 import PostForm from "../../components/PostForm";
 import { prisma } from "@repo/db/prisma";
+import Link from "next/link";
+
 export default async function PostPage({
   params,
 }: {
@@ -40,6 +42,12 @@ export default async function PostPage({
       <h1 className="admin-title" style={{ fontSize: "40px" }}>
         Edit Post
       </h1>
+
+      <Link href="/">
+        <button className="admin-btn mb-6">
+          ← Back to Posts List
+        </button>
+      </Link>
 
       <PostForm
         action={`/api/posts/${post.id}`}
