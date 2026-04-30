@@ -21,14 +21,20 @@ export default async function Page({
   */
  const posts = await prisma.post.findMany({
     where: { active: true },
+    include: {
+      _count: {
+        select: { likes: true },
+      },
+    },
   });
 
   const filteredPosts = posts.filter((post) =>
-    post.tags
+    (post.tags ?? "")
       .split(",")
       .map((t) => toUrlPath(t.trim()))
       .includes(tag)
   );
+
 
   return (
     <div className="space-y-6">
