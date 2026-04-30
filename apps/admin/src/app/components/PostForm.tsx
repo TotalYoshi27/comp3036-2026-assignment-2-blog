@@ -18,9 +18,11 @@ type Post = {
 export default function PostForm({
   initialData,
   action,
+  title
 }: {
   initialData?: Post;
   action: string;
+  title: string;
 }) {
   // Stores form input values
   const [form, setForm] = useState({
@@ -140,112 +142,125 @@ export default function PostForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="p-8 max-w-xl mx-auto space-y-4">
+    <div className="max-w-xl mx-auto p-8">
+      
+      {/* Header */}
+      <h1 className="admin-title text-4xl mb-2 text-center">{title}</h1>
 
-      {errors.length > 0 && (
-        <div className="text-red-600">
-          <p>Please fix the errors before saving</p>
-          <ul>
-            {errors.map((e, i) => (
-              <li key={i}>{e}</li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <Link href="/">
+        <button type="button" className="admin-btn mb-6">
+          ← Back to Posts List
+        </button>
+      </Link>
 
-      {success && <p className="text-green-600">{success}</p>}
+      {/* Form */}
+      <form onSubmit={handleSubmit} className="space-y-4">
 
-      <label htmlFor="title">Title</label>
-      <input
-        id="title"
-        name="title"
-        value={form.title}
-        onChange={handleChange}
-        className="admin-input"
-      />
+        {errors.length > 0 && (
+          <div className="text-red-600">
+            <p>Please fix the errors before saving</p>
+            <ul>
+              {errors.map((e, i) => (
+                <li key={i}>{e}</li>
+              ))}
+            </ul>
+          </div>
+        )}
 
-      <label htmlFor="category">Category</label>
-      <input
-        id="category"
-        name="category"
-        value={form.category}
-        onChange={handleChange}
-        className="admin-input"
-      />
+        {success && <p className="text-green-600">{success}</p>}
 
-      <label htmlFor="description">Description</label>
-      <textarea
-        id="description"
-        name="description"
-        value={form.description}
-        onChange={handleChange}
-        className="admin-textarea"
-      />
+        <label htmlFor="title">Title</label>
+        <input
+          id="title"
+          name="title"
+          value={form.title}
+          onChange={handleChange}
+          className="admin-input"
+        />
 
-      <label htmlFor="content" className="block mt-2">
-        Content
-      </label>
+        <label htmlFor="category">Category</label>
+        <input
+          id="category"
+          name="category"
+          value={form.category}
+          onChange={handleChange}
+          className="admin-input"
+        />
 
-      <button
-        type="button"
-        onClick={togglePreview}
-        className="admin-btn block"
-      >
-        {/* Switch preview mode on or off */}
-        {preview ? "Close Preview" : "Preview"} 
-      </button>
-
-      {/* If preview off, user can edit content, else show rendered markdown preview*/}
-      {!preview ? (
+        <label htmlFor="description">Description</label>
         <textarea
-          id="content"
-          name="content"
-          ref={textareaRef}
-          value={form.content}
+          id="description"
+          name="description"
+          value={form.description}
           onChange={handleChange}
           className="admin-textarea"
         />
-      ) : (
-        <div
-          data-testid="content-preview"
-          data-test-id="content-preview"
-          className="border p-4 rounded"
+
+        <label htmlFor="content" className="block mt-2">
+          Content
+        </label>
+
+        <button
+          type="button"
+          onClick={togglePreview}
+          className="admin-btn block"
         >
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>
-            {form.content}
-          </ReactMarkdown>
-        </div>
-      )}
+          {/* Switch preview mode on or off */}
+          {preview ? "Close Preview" : "Preview"} 
+        </button>
 
-      <label htmlFor="tags">Tags</label>
-      <input
-        id="tags"
-        name="tags"
-        value={form.tags}
-        onChange={handleChange}
-        className="admin-input"
-      />
+        {/* If preview off, user can edit content, else show rendered markdown preview*/}
+        {!preview ? (
+          <textarea
+            id="content"
+            name="content"
+            ref={textareaRef}
+            value={form.content}
+            onChange={handleChange}
+            className="admin-textarea"
+          />
+        ) : (
+          <div
+            data-testid="content-preview"
+            data-test-id="content-preview"
+            className="border p-4 rounded"
+          >
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+              {form.content}
+            </ReactMarkdown>
+          </div>
+        )}
 
-      <label htmlFor="imageUrl">Image URL</label>
-      <input
-        id="imageUrl"
-        name="imageUrl"
-        value={form.imageUrl}
-        onChange={handleChange}
-        className="admin-input"
-      />
+        <label htmlFor="tags">Tags</label>
+        <input
+          id="tags"
+          name="tags"
+          value={form.tags}
+          onChange={handleChange}
+          className="admin-input"
+        />
 
-      <img
-        data-testid="image-preview"
-        data-test-id="image-preview"
-        src={form.imageUrl || "https://via.placeholder.com/150"}
-        alt="preview"
-        className="w-full max-h-80 object-cover rounded"
-      />
+        <label htmlFor="imageUrl">Image URL</label>
+        <input
+          id="imageUrl"
+          name="imageUrl"
+          value={form.imageUrl}
+          onChange={handleChange}
+          className="admin-input"
+        />
 
-      <button type="submit" className="admin-btn">
-        Save
-      </button>
-    </form>
+        <img
+          data-testid="image-preview"
+          data-test-id="image-preview"
+          src={form.imageUrl || "https://via.placeholder.com/150"}
+          alt="preview"
+          className="w-full max-h-80 object-cover rounded"
+        />
+
+        <button type="submit" className="admin-btn">
+          Save
+        </button>
+      </form>
+    </div>
   );
 }

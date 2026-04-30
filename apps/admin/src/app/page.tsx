@@ -20,18 +20,36 @@ export default async function Home() {
 
   if (!loggedIn) {
     return (
-      <main>
-        <h1 className="admin-title" style={{ fontSize: "40px" }}>
-          Admin Login
-        </h1>
+      <main className="min-h-screen flex items-center justify-center bg-gray-100">
+        <div className="bg-white p-8 rounded-xl shadow-md w-full max-w-md">
+          
+          <h1 className="admin-title text-3xl mb-2 text-center">
+            Admin Login
+          </h1>
 
-        <p>Sign in to your account</p>
+          <p className="text-center text-gray-600 mb-6">
+            Sign in to your account
+          </p>
 
-        <form action="/api/auth" method="POST">
-          <label htmlFor="password">Password</label>
-          <input id="password" name="password" type="password" />
-          <button type="submit">Sign In</button>
-        </form>
+          <form action="/api/auth" method="POST" className="space-y-4">
+            <div className="flex flex-col">
+              <label htmlFor="password" className="mb-1 font-medium">
+                Password
+              </label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                className="admin-input"
+                placeholder="Enter password"
+              />
+            </div>
+
+            <button type="submit" className="admin-btn w-full">
+              Sign In
+            </button>
+          </form>
+        </div>
       </main>
     );
   }

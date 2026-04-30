@@ -12,15 +12,10 @@ export default async function CreatePage() {
 
   return (
     <main>
-      <h1 className="admin-title" style={{ fontSize: "40px" }}>Create Post</h1>
-
-      <Link href="/">
-        <button className="admin-btn mb-6">
-          ← Back to Posts List
-        </button>
-      </Link>
-
-      <PostForm action="/api/posts" />
+      <PostForm 
+        action="/api/posts" 
+        title="Create Post"
+      />
     </main>
   );
 }

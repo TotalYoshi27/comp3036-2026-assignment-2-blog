@@ -39,18 +39,9 @@ export default async function PostPage({
   // Render Update Post Screen
   return (
     <main>
-      <h1 className="admin-title" style={{ fontSize: "40px" }}>
-        Edit Post
-      </h1>
-
-      <Link href="/">
-        <button className="admin-btn mb-6">
-          ← Back to Posts List
-        </button>
-      </Link>
-
       <PostForm
         action={`/api/posts/${post.id}`}
+        title="Edit Post"
         initialData={{
           title: post.title,
           description: post.description,
