@@ -89,49 +89,8 @@ export default function PostList({ posts }: { posts: Post[] }) {
     );
   }
 
-  /*
-  function toggleActive(id: number) {
-    setPostState((prev) => {
-      const updated = prev.map((p) =>
-        // check if the post we clicked 
-        // if so copy post data change state, else unchanged
-        p.id === id ? { ...p, active: !p.active } : p
-      );
-
-      const changedPost = updated.find((p) => p.id === id);
-
-      if (changedPost) {
-        setStatusMessage(
-          changedPost.active
-            ? "Post set to active"
-            : "Post set to inactive"
-        );
-
-        // clear after 3 seconds
-        setTimeout(() => setStatusMessage(""), 3000);
-      }
-
-      return updated;
-    });
-  }
-
-  */
-
-  /* New Version
   async function toggleActive(id: number) {
-    await fetch("/api/posts/toggle", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id }),
-    });
-
-    // force refresh so UI matches DB
-    window.location.reload();
-  }
-  */
-
-  async function toggleActive(id: number) {
-    // 1. update DB
+    // Update database with the status change, geting the posts ID
     await fetch("/api/posts/toggle", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -141,9 +100,25 @@ export default function PostList({ posts }: { posts: Post[] }) {
     // 2. update UI instantly (OLD behaviour restored)
     setPostState((prev) =>
       prev.map((p) =>
+        // check if the post we clicked state is to be updated
+        // if so copy post data change state, else unchanged
         p.id === id ? { ...p, active: !p.active } : p
       )
     );
+
+    // Display status message
+    const changedPost = postState.find((p) => p.id === id);
+
+    if (changedPost) {
+      setStatusMessage(
+        !changedPost.active
+          ? "Post set to active"
+          : "Post set to inactive"
+      );
+
+      // clear after 6 seconds
+      setTimeout(() => setStatusMessage(""), 6000);
+    }
   }
 
   return (
