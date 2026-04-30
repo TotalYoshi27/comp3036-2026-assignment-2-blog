@@ -9,6 +9,7 @@ import { prisma } from "@repo/db/prisma";
 import Link from "next/link";
 import { ThemeProvider } from "@/components/Themes/ThemeContext";
 import ThemeSwitch from "@/components/Themes/ThemeSwitcher";
+import Image from "next/image";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -39,10 +40,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
             {/* Sidebar */}
             <aside className="w-64 border-r border-black dark:border-white p-6">
-            <Link href="/">
-              <h1 className="text-xl font-bold text-wsu mb-6 cursor-pointer hover:opacity-80">
-                Full Stack Blog
-              </h1>
+            <Link href="/" className="block mb-6">
+              <div className="flex items-center gap-2 cursor-pointer hover:opacity-80">
+                <Image
+                  src="/wsuLogo.png"
+                  alt="WSU Logo"
+                  width={40}
+                  height={40}
+                />
+                <h1 className="text-xl font-bold text-wsu">
+                  Full Stack Blog
+                </h1>
+              </div>
             </Link>
 
             <nav className="space-y-4">
