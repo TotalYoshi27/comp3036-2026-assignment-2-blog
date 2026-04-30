@@ -2,11 +2,12 @@ import type { Post } from "@prisma/client";
 import Link from "next/link";
 import type { Prisma } from "@prisma/client";
 
-type PostWithLikes = Prisma.PostGetPayload<{
-  include: { _count: { select: { likes: true } } };
-}>;
+type PostWithOptionalCount = Post & {
+  likes?: number;
+  _count?: { likes: number };
+};
 
-export function BlogListItem({ post }: { post: PostWithLikes }) {
+export function BlogListItem({ post }: { post: PostWithOptionalCount }) {
   return (
     <article data-test-id={`blog-post-${post.id}`}>
       <Link href={`/post/${post.urlId}`}>
@@ -30,7 +31,7 @@ export function BlogListItem({ post }: { post: PostWithLikes }) {
       </p>
 
       <p>{post.views} views</p>
-      <p>{post._count.likes} likes</p>
+      <p>{post._count?.likes ?? post.likes} likes</p>
     </article>
   );
 }
