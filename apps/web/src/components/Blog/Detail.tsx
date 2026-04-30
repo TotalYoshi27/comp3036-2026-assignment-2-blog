@@ -1,4 +1,3 @@
-// import type { MockPost } from "@repo/db/data";
 import type { Post } from "@prisma/client";
 import { marked } from "marked";
 

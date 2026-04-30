@@ -1,5 +1,4 @@
 import { Main } from "@/components/Main";
-import { posts } from "@repo/db/data";
 import { toUrlPath } from "@repo/utils/url";
 import { prisma } from "@repo/db/prisma";
 
@@ -9,16 +8,7 @@ export default async function Page({
   params: Promise<{ tag: string }>;
 }) {
   const { tag } = await params;
-  /*
-  const filteredPosts = posts.filter(
-    (post) =>
-      post.active &&
-      post.tags
-        .split(",")
-        .map((t) => toUrlPath(t.trim()))
-        .includes(tag)
-  );
-  */
+
  const posts = await prisma.post.findMany({
     where: { active: true },
     include: {

@@ -21,7 +21,7 @@ export async function POST(request: Request) {
         },
       });
     } catch {
-      // already liked → ignore
+      // already liked - ignore
     }
   }
 

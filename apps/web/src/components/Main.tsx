@@ -1,5 +1,4 @@
-// import type { MockPost } from "@repo/db/data";
-import type { Post, Prisma } from "@prisma/client";
+import type { Prisma } from "@prisma/client";
 import Link from "next/link";
 
 type PostWithLikes = Prisma.PostGetPayload<{

@@ -5,7 +5,7 @@ import { cookies } from "next/headers";
 import "./globals.css";
 import { toUrlPath } from "@repo/utils/url";
 import { TagList } from "@/components/Menu/TagList";
-import { posts } from "@repo/db/data";
+import { prisma } from "@repo/db/prisma";
 import Link from "next/link";
 import { ThemeProvider } from "@/components/Themes/ThemeContext";
 import ThemeSwitch from "@/components/Themes/ThemeSwitcher";
@@ -29,6 +29,7 @@ import SearchBox from "@/components/SearchBox";
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const serverCookies = await cookies();
   const theme = (serverCookies.get("theme")?.value || "light") as "light" | "dark";
+  const posts = await prisma.post.findMany();
 
   return (
     <html lang="en" data-theme={theme}>

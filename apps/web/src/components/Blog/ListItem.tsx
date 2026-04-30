@@ -1,6 +1,5 @@
 import type { Post } from "@prisma/client";
 import Link from "next/link";
-import type { Prisma } from "@prisma/client";
 
 type PostWithOptionalCount = Post & {
   likes?: number;
