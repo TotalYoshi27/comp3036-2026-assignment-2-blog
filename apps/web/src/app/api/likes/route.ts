@@ -17,7 +17,7 @@ export async function POST(request: Request) {
 
   if (action === "like") {
     try {
-      // Create a like record in database
+      // Create a like record in database - Liking the post
       await prisma.like.create({
         data: {
           postId, // which post is being liked
@@ -31,7 +31,7 @@ export async function POST(request: Request) {
 
   if (action === "unlike") {
     try {
-      // Delete like record matching postId and userIP
+      // Delete like record matching postId and userIP - Disliking the post
       await prisma.like.delete({
         where: {
           postId_userIP: {

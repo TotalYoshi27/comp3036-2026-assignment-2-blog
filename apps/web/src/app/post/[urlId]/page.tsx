@@ -49,7 +49,7 @@ export default async function Page({
 
   if (!post) return <div>Article not found</div>;
 
-  // check if any like on this post matches the user’s IP
+  // check if any like on this post matches the user’s IP - Detect if user already liked
   const hasLiked = post.likes.some((l) => l.userIP === ip);
 
   return (

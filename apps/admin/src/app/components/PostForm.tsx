@@ -70,6 +70,7 @@ export default function PostForm({
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const cursorPos = useRef<number>(0);
 
+  // Function to validate form input, returns true if valid, false if there are errors
   function validate() {
     const errs: string[] = [];
 
@@ -100,7 +101,7 @@ export default function PostForm({
     setErrors(errs);
     return errs.length === 0;
   }
-
+  // Function to handle form input changes, updates form state with new values
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) {
@@ -112,7 +113,7 @@ export default function PostForm({
     if (!preview && textareaRef.current) {
       cursorPos.current = textareaRef.current.selectionStart || 0;
     }
-
+    // Toggle preview state on or off
     setPreview((prev) => !prev);
   }
 

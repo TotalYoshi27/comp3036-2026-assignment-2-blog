@@ -5,7 +5,7 @@ import { env } from "@repo/env/admin";
 // Secret key used to sign JWT tokens
 const SECRET = env.JWT_SECRET;
 
-// LOGIN (POST)
+// POST method (LOGIN)
 export async function POST(req: Request) {
   let password: string | null = null; // store incoming password
 
@@ -45,7 +45,7 @@ export async function POST(req: Request) {
   return res;
 }
 
-// LOGOUT (DELETE)
+// DELETE method (LOGOUT)
 export async function DELETE(req: Request) {
   // Create a redirect response to the home page
   const res = NextResponse.redirect(new URL("/", req.url));

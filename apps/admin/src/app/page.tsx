@@ -5,21 +5,26 @@ import { prisma } from "@repo/db/prisma";
 import PostList from "./components/PostList";
 
 export default async function Home() {
-  // get all cookies, specifically look for auth token cookie safely without throwing error if it doesn't exist
+  /* 1. Checks for JWT token
+    get all cookies, specifically look for auth token cookie safely without throwing error if it doesn't exist
+  */
   const token = (await cookies()).get("auth_token")?.value;
 
   let loggedIn = false;
 
   try {
+    /* 2. Verify JWT token exists and is valid
+      get all cookies, specifically look for auth token cookie safely without throwing error if it doesn't exist
+    */
     // if token exists, check if token is valid, signed in with secret, not expired
     if (token) {
       jwt.verify(token, env.JWT_SECRET);
       loggedIn = true;
     }
-  } catch {
+  } catch { // 3. Handles invalid / missing token
     loggedIn = false;
   }
-
+  // 4. Shows login if not authenticated
   if (!loggedIn) {
     return (
       <main className="min-h-screen flex items-center justify-center bg-gray-100">
@@ -56,6 +61,7 @@ export default async function Home() {
     );
   }
 
+  // 5. Shows admin content if valid
   // Fetch from database
   const posts = await prisma.post.findMany({
     orderBy: { id: "asc" },

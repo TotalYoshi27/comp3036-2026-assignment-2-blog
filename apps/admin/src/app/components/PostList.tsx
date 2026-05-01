@@ -87,6 +87,7 @@ export default function PostList({ posts }: { posts: Post[] }) {
     );
   }
 
+  // Function to toggle active status of a post, takes the post ID as a parameter
   async function toggleActive(id: number) {
     // Update database with the status change, geting the posts ID
     await fetch("/api/posts/toggle", {
@@ -126,7 +127,7 @@ export default function PostList({ posts }: { posts: Post[] }) {
       </h1>
 
       <form
-        onSubmit={async (e) => { // e = the event of submitting the form
+        onSubmit={async (e) => { // e = the event of loging out of admin page
           e.preventDefault(); // stop browser from refreshing page on submit
 
           // Send request to log out, delete the auth cookie
