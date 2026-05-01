@@ -29,7 +29,7 @@ export async function POST(req: Request) {
   const token = jwt.sign(
     { user: "admin" }, // data stored in the token
     SECRET, // Secret used to sign token
-    { expiresIn: "3m" } // token expiration
+    { expiresIn: "15m" } // token expiration - 3 min to 15 min is good for security
   );
 
   // Redirect to post list after successful login
