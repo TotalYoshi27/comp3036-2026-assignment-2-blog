@@ -7,17 +7,20 @@ export default async function Page({
 }: {
   params: Promise<{ name: string }>;
 }) {
+  // Get category name from URL
   const { name } = await params;
 
+  // Get posts from database that are active
   const posts = await prisma.post.findMany({
     where: { active: true },
     include: {
       _count: {
-        select: { likes: true },
+        select: { likes: true }, // add number of likes for each post
       },
     },
   });
 
+  // Convert category into URL format, compare it to name from URL
   const filteredPosts = posts.filter(
     (post) => toUrlPath(post.category) === name
   );

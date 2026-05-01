@@ -1,17 +1,13 @@
 import type { Post } from "@prisma/client";
 import Link from "next/link";
 
+// Extend the Post type to include optional likes count
 type PostWithOptionalCount = Post & {
   likes?: number;
   _count?: { likes: number };
 };
 
-/*
-type BlogListProps = {
-  posts: Post[];
-};
-*/
-
+// What your component expects - array of posts with optional likes count
 type BlogListProps = {
   posts: PostWithOptionalCount[];
 };

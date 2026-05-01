@@ -3,15 +3,17 @@ import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import { headers } from "next/headers";
 
-export const dynamic = "force-dynamic"; // Disables caching
+export const dynamic = "force-dynamic"; // Disables caching - allways fetch data from server
 
+// Creates a global container for Prisma - to prevent multiple clients
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };
-
+// Reuse existing prisma client, else create new
 const prisma =
   globalForPrisma.prisma ?? new PrismaClient();
 
+// Prevents creating multiple database connections in dev
 if (process.env.NODE_ENV !== "production") {
   globalForPrisma.prisma = prisma;
 }
@@ -21,14 +23,17 @@ export default async function Page({
 }: {
   params: Promise<{ urlId: string }>;
 }) {
+  //Get URL parameter
   const { urlId } = await params;
-
+  // Get request headers
   const headersList = await headers();
-
+  // Get user's IP address (used to prevent multiple likes from same user)
   const ip =
+  // get URL, split by comma if IP exists, take first one (in case of multiple IPs)
+  // falback if not found
     headersList.get("x-forwarded-for")?.split(",")[0] ?? "unknown";
 
-  // Allways increment view count
+  // Allways increment view count when someone visits post
   await prisma.post.update({
     where: { urlId },
     data: {
@@ -36,7 +41,7 @@ export default async function Page({
     },
   });
 
-  // Fetch updated post
+  // Fetch updated post with likes included
   const post = await prisma.post.findUnique({
     where: { urlId },
     include: { likes: true },
@@ -44,6 +49,7 @@ export default async function Page({
 
   if (!post) return <div>Article not found</div>;
 
+  // check if any like on this post matches the user’s IP
   const hasLiked = post.likes.some((l) => l.userIP === ip);
 
   return (

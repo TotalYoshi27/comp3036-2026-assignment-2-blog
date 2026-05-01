@@ -3,9 +3,9 @@ import { NextResponse } from "next/server";
 
 export async function GET() {
   if (!process.env.E2E) {
-    return new Response("Not Available", { status: 501 });
+    return new Response("Not Available", { status: 501 }); // 501 - not implemented
   }
 
-  await seed();
-  return NextResponse.json({ message: "Seeded" }, { status: 200 });
+  await seed(); //Seed file inserts fake/sample data into the database
+  return NextResponse.json({ message: "Seeded" }, { status: 200 }); // 200 - success
 }

@@ -4,7 +4,6 @@ import { toUrlPath } from "@repo/utils/url";
 import { SummaryItem } from "./SummaryItem";
 
 export function CategoryList({ posts }: { posts: Post[] }) {
-  // TODO: Implement proper category list
   return (
     <>
       {categories(posts).map((item) => (

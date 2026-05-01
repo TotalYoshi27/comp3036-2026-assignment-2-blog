@@ -6,8 +6,10 @@ export default async function Page({
 }: {
   searchParams: Promise<{ q?: string }>;
 }) {
+  // Get search query from URL parameters
   const { q } = await searchParams;
 
+  // Get all posts that are active, and include how many likes each one has.
   const posts = await prisma.post.findMany({
     where: {
       active: true,
@@ -18,9 +20,10 @@ export default async function Page({
       },
     },
   });
-
+  // if query is empty, set it to an empty string to avoid errors when calling toLowerCase
   const query = (q || "").toLowerCase();
-
+  
+  // Filter posts to match title or description with the search query (case-insensitive)
   const filteredPosts = posts.filter((post) => {
     return (
       post.title.toLowerCase().includes(query) ||

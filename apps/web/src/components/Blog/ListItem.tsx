@@ -1,6 +1,7 @@
 import type { Post } from "@prisma/client";
 import Link from "next/link";
 
+// Extend the Post type to include optional likes count
 type PostWithOptionalCount = Post & {
   likes?: number;
   _count?: { likes: number };

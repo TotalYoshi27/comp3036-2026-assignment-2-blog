@@ -6,11 +6,11 @@ type PostWithLikes = Prisma.PostGetPayload<{
 }>;
 
 export function Main({
-  posts,
-  className,
+  posts, // recives list of blog posts with like counts from page.tsx
+  className, // optional className for styling
 }: {
-  posts: PostWithLikes[]
-  className?: string;
+  posts: PostWithLikes[] // expect list of blog posts with like counts
+  className?: string; // optional
 }) {
   return (
     <main className={className}>
