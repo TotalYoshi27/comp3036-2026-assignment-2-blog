@@ -89,7 +89,7 @@ export default async function Page({
       {/* VIEWS */}
       <p>{post.views} views</p>
 
-      {/* LIKE BUTTON */}
+      {/* LIKES */}
       <div className="mt-2 flex items-center gap-3">
         <p className="text-base font-medium">
           {post.likes.length} likes
