@@ -206,15 +206,7 @@ export default function PostList({ posts }: { posts: Post[] }) {
         </label>
 
         {statusMessage && (
-          <p
-            className={`mb-4 ${
-              statusMessage === "Post set to active"
-                ? "text-green-600"
-                : "text-red-600"
-            }`}
-          >
-            {statusMessage}
-          </p>
+          <p className="text-green-600 mb-4">{statusMessage}</p>
         )}
       </div>
 
