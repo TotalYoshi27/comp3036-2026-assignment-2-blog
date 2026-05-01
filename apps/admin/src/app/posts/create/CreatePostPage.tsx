@@ -2,7 +2,7 @@ import { isLoggedIn } from "../../../utils/auth";
 import { redirect } from "next/dist/client/components/navigation";
 import PostForm from "../../components/PostForm";
 
-export default async function CreatePage() {
+export default async function CreatePostPage() {
   const loggedIn = await isLoggedIn();
 
   if (!loggedIn) {
