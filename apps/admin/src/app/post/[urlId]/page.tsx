@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import PostForm from "../../components/PostForm";
 import { prisma } from "@repo/db/prisma";
 
-export default async function EditPostPage({
+export default async function PostPage({
   params,
 }: {
   params: Promise<{ urlId: string }>;

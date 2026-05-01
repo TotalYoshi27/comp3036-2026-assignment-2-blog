@@ -4,7 +4,7 @@ import { env } from "@repo/env/admin";
 import { prisma } from "@repo/db/prisma";
 import PostList from "./components/PostList";
 
-export default async function HomePage() {
+export default async function Home() {
   /* 1. Checks for JWT token
     get all cookies, specifically look for auth token cookie safely without throwing error if it doesn't exist
   */
