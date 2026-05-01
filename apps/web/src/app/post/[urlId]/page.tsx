@@ -90,18 +90,27 @@ export default async function Page({
       <p>{post.views} views</p>
 
       {/* LIKE BUTTON */}
-      <form action="/api/likes" method="POST">
-        <input type="hidden" name="postId" value={post.id} />
-        <input
-          type="hidden"
-          name="action"
-          value={hasLiked ? "unlike" : "like"}
-        />
-
-        <button data-test-id="like-button">
+      <div className="mt-2 flex items-center gap-3">
+        <p className="text-base font-medium">
           {post.likes.length} likes
-        </button>
-      </form>
+        </p>
+
+        <form action="/api/likes" method="POST">
+          <input type="hidden" name="postId" value={post.id} />
+          <input
+            type="hidden"
+            name="action"
+            value={hasLiked ? "unlike" : "like"}
+          />
+
+          <button
+            data-test-id="like-button"
+            className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
+          >
+            {hasLiked ? "Dislike" : "Like"}
+          </button>
+        </form>
+      </div>
 
       {/* CONTENT */}
       <div data-test-id="content-markdown" className="prose mt-6">
