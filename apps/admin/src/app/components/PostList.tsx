@@ -19,10 +19,8 @@ export default function PostList({ posts }: { posts: Post[] }) {
   const [sort, setSort] = useState("");
   // Store active status filter
   const [active, setActive] = useState("");
-
   // Store current state of post
   const [postState, setPostState] = useState(posts);
-
   // Store status message
   const [statusMessage, setStatusMessage] = useState("");
 
@@ -97,7 +95,7 @@ export default function PostList({ posts }: { posts: Post[] }) {
       body: JSON.stringify({ id }),
     });
 
-    // 2. update UI instantly (OLD behaviour restored)
+    // Update UI instantly 
     setPostState((prev) =>
       prev.map((p) =>
         // check if the post we clicked state is to be updated
@@ -128,14 +126,15 @@ export default function PostList({ posts }: { posts: Post[] }) {
       </h1>
 
       <form
-        onSubmit={async (e) => {
-          e.preventDefault();
+        onSubmit={async (e) => { // e = the event of submitting the form
+          e.preventDefault(); // stop browser from refreshing page on submit
 
+          // Send request to log out, delete the auth cookie
           await fetch("/api/auth", {
             method: "DELETE",
           });
 
-          window.location.href = "/";
+          window.location.href = "/"; // redirect to login screen
         }}
         className="mb-4"
       >
@@ -246,6 +245,7 @@ export default function PostList({ posts }: { posts: Post[] }) {
               <button
                 data-test-id={`toggle-${p.id}`}
                 className="admin-btn mt-2"
+                // toogle active status on click, passing the post ID to identify which post to update
                 onClick={() => toggleActive(p.id)}
               >
                 {p.active ? "Active" : "Inactive"}

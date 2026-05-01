@@ -1,82 +1,45 @@
-/*
 import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import { env } from "@repo/env/admin";
 
-const SECRET = env.JWT_SECRET;
-
-export async function POST(req: Request) {
-  let password: string | null = null;
-
-  const contentType = req.headers.get("content-type") || "";
-
-  if (contentType.includes("application/json")) {
-    const body = await req.json();
-    password = body.password;
-  } else {
-    const formData = await req.formData();
-    password = formData.get("password") as string | null;
-  }
-
-  if (password !== "123") {
-    return new Response("Invalid password", { status: 401 });
-  }
-
-  // Create JWT Token
-  const token = jwt.sign(
-    { user: "admin" },
-    SECRET,
-    { expiresIn: "3m" } 
-  );
-
-  const res = NextResponse.redirect(new URL("/", req.url));
-
-  res.cookies.set("auth_token", token, {
-    httpOnly: true,
-    path: "/",
-    sameSite: "lax",
-  });
-
-  return res;
-}
-  */
-
-import { NextResponse } from "next/server";
-import jwt from "jsonwebtoken";
-import { env } from "@repo/env/admin";
-
+// Secret key used to sign JWT tokens
 const SECRET = env.JWT_SECRET;
 
 // LOGIN (POST)
 export async function POST(req: Request) {
-  let password: string | null = null;
+  let password: string | null = null; // store incoming password
 
+  // Get request content type (e.g. JSON or form)
   const contentType = req.headers.get("content-type") || "";
 
+  // Check if request body is JSON
   if (contentType.includes("application/json")) {
-    const body = await req.json();
-    password = body.password;
+    const body = await req.json(); // Parse (breakdown) JSON body
+    password = body.password; // extract password from JSON body
   } else {
-    const formData = await req.formData();
-    password = formData.get("password") as string | null;
+    const formData = await req.formData(); // // Parse (breakdown) form data
+    password = formData.get("password") as string | null; // extract password from form data
   }
 
   if (password !== "123") {
-    return new Response("Invalid password", { status: 401 });
+    return new Response("Invalid password", { status: 401 }); // 401 - unauthorized
   }
 
+  // Create a JWT token with payload { user: "admin" }
   const token = jwt.sign(
-    { user: "admin" },
-    SECRET,
-    { expiresIn: "3m" }
+    { user: "admin" }, // data stored in the token
+    SECRET, // Secret used to sign token
+    { expiresIn: "3m" } // token expiration
   );
 
+  // Redirect to post list after successful login
   const res = NextResponse.redirect(new URL("/", req.url));
 
+  // Store token in a cookie called "auth_token"
   res.cookies.set("auth_token", token, {
-    httpOnly: true,
-    path: "/",
-    sameSite: "lax",
+    httpOnly: true, // Prevents JavaScript from accessing the cookie
+    path: "/", // Cookie is valid for the entire site
+    sameSite: "lax", // Prevent CSRF attacks
   });
 
   return res;
@@ -84,8 +47,10 @@ export async function POST(req: Request) {
 
 // LOGOUT (DELETE)
 export async function DELETE(req: Request) {
+  // Create a redirect response to the home page
   const res = NextResponse.redirect(new URL("/", req.url));
 
+  // Delete the auth_token cookie by expiring it immediately 
   res.cookies.set("auth_token", "", {
     expires: new Date(0), // delete cookie
     path: "/",

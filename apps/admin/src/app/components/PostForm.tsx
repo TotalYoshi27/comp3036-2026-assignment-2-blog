@@ -156,12 +156,12 @@ export default function PostForm({
       {/* Form */}
       <form onSubmit={handleSubmit} className="space-y-4">
 
-        {errors.length > 0 && (
+        {errors.length > 0 && ( // if there are errors show error message and list of errors
           <div className="text-red-600">
             <p>Please fix the errors before saving</p>
             <ul>
-              {errors.map((e, i) => (
-                <li key={i}>{e}</li>
+              {errors.map((errorMsg, index) => ( // Loop through check errors
+                <li key={index}>{errorMsg}</li>
               ))}
             </ul>
           </div>
@@ -221,7 +221,6 @@ export default function PostForm({
           />
         ) : (
           <div
-            data-testid="content-preview"
             data-test-id="content-preview"
             className="border p-4 rounded"
           >
@@ -250,7 +249,6 @@ export default function PostForm({
         />
 
         <img
-          data-testid="image-preview"
           data-test-id="image-preview"
           src={form.imageUrl || "https://via.placeholder.com/150"}
           alt="preview"

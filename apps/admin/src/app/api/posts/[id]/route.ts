@@ -5,6 +5,7 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  // Wait for the URL info, then grab the id from it.
   const { id } = await params;
 
   // Parase request body - get raw text (JSON data) from frontend to create post object.
@@ -15,6 +16,7 @@ export async function POST(
     return new NextResponse("Invalid or missing JSON body", { status: 400 });
   }
   
+  // What the form data is made up of
   const { title, description, content, tags, imageUrl, category } = body;
 
   if (!title || !description || !content || !imageUrl || !category) {
@@ -38,10 +40,10 @@ export async function POST(
     return NextResponse.json(updatedPost);
   } catch (error: any) {
     if (error.code === "P2025") {
-      return new NextResponse("Post not found", { status: 404 });
+      return new NextResponse("Post not found", { status: 404 }); // 404 - not found
     }
 
     console.error(error);
-    return new NextResponse("Server error", { status: 500 });
+    return new NextResponse("Server error", { status: 500 }); // 500 - server error
   }
 }

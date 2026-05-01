@@ -1,7 +1,6 @@
 import { cookies } from "next/headers";
 import PostForm from "../../components/PostForm";
 import { prisma } from "@repo/db/prisma";
-import Link from "next/link";
 
 export default async function PostPage({
   params,
@@ -28,6 +27,7 @@ export default async function PostPage({
     );
   }
 
+  // Fetch post data from database where the urlId matches the urlId in the URL parameters
   const post = await prisma.post.findUnique({
     where: { urlId },
   });

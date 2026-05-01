@@ -5,11 +5,13 @@ import { prisma } from "@repo/db/prisma";
 import PostList from "./components/PostList";
 
 export default async function Home() {
+  // get all cookies, specifically look for auth token cookie safely without throwing error if it doesn't exist
   const token = (await cookies()).get("auth_token")?.value;
 
   let loggedIn = false;
 
   try {
+    // if token exists, check if token is valid, signed in with secret, not expired
     if (token) {
       jwt.verify(token, env.JWT_SECRET);
       loggedIn = true;
