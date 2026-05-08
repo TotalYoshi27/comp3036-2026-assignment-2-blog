@@ -9,11 +9,13 @@ export default async function CreatePage() {
     redirect("/admin/login");
   }
 
+  // Render Create Post Screen
   return (
     <main>
-      <h1 className="admin-title" style={{ fontSize: "40px" }}>Create Post</h1>
-
-      <PostForm action="/api/posts" />
+      <PostForm 
+        action="/api/posts" 
+        title="Create Post"
+      />
     </main>
   );
 }

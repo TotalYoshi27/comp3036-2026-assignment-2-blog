@@ -1,12 +1,14 @@
-import { posts } from "@repo/db/data";
+import { prisma } from "@repo/db/prisma";
 import { CategoryList } from "./CategoryList";
 import { HistoryList } from "./HistoryList";
 import { TagList } from "./TagList";
 
-export function LeftMenu() {
+export async function LeftMenu() {
+  const posts = await prisma.post.findMany();
+
   return (
     <div>
-      {/* Sidebar component, swap this element with another sidebar if you like */}
+      {/* SIDEBAR */}
       <div>Top Links and blog name</div>
       <nav>
         <ul role="list" className="flex flex-1 flex-col gap-y-7">

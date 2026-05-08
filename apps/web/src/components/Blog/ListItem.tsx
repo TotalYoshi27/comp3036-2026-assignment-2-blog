@@ -1,21 +1,13 @@
-import type { Post } from "@repo/db/data";
-/*
-export function BlogListItem({ post }: { post: Post }) {
-  return (
-    <article
-      key={post.id}
-      className="flex flex-row gap-8"
-      data-test-id={`blog-post-${post.id}`}
-    >
-      List Item
-    </article>
-  );
-}
-*/
-
+import type { Post } from "@prisma/client";
 import Link from "next/link";
 
-export function BlogListItem({ post }: { post: Post }) {
+// Extend the Post type to include optional likes count
+type PostWithOptionalCount = Post & {
+  likes?: number;
+  _count?: { likes: number };
+};
+
+export function BlogListItem({ post }: { post: PostWithOptionalCount }) {
   return (
     <article data-test-id={`blog-post-${post.id}`}>
       <Link href={`/post/${post.urlId}`}>
@@ -39,7 +31,7 @@ export function BlogListItem({ post }: { post: Post }) {
       </p>
 
       <p>{post.views} views</p>
-      <p>{post.likes} likes</p>
+      <p>{post._count?.likes ?? post.likes} likes</p>
     </article>
   );
 }

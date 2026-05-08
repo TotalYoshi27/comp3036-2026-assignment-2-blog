@@ -1,4 +1,4 @@
-import "@repo/ui/styles.css";
+// import "@repo/ui/styles.css"; // not used
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";

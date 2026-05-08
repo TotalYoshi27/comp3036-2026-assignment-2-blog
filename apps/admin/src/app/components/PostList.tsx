@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { posts } from "@repo/db/data";
+import { Post } from "@prisma/client";
 import Link from "next/link";
 
-export default function PostList() {
+
+export default function PostList({ posts }: { posts: Post[] }) {
   // [current value, function update] = start as empty string
   // State for filters
   
@@ -18,14 +19,12 @@ export default function PostList() {
   const [sort, setSort] = useState("");
   // Store active status filter
   const [active, setActive] = useState("");
-
   // Store current state of post
   const [postState, setPostState] = useState(posts);
-
   // Store status message
   const [statusMessage, setStatusMessage] = useState("");
 
-  let filtered = [...postState].sort(
+ let filtered = [...postState].sort(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
   );
 
@@ -88,29 +87,37 @@ export default function PostList() {
     );
   }
 
-  function toggleActive(id: number) {
-    setPostState((prev) => {
-      const updated = prev.map((p) =>
-        // check if the post we clicked 
+  // Function to toggle active status of a post, takes the post ID as a parameter
+  async function toggleActive(id: number) {
+    // Update database with the status change, geting the posts ID
+    await fetch("/api/posts/toggle", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id }),
+    });
+
+    // Update UI instantly 
+    setPostState((prev) =>
+      prev.map((p) =>
+        // check if the post we clicked state is to be updated
         // if so copy post data change state, else unchanged
         p.id === id ? { ...p, active: !p.active } : p
+      )
+    );
+
+    // Display status message
+    const changedPost = postState.find((p) => p.id === id);
+
+    if (changedPost) {
+      setStatusMessage(
+        !changedPost.active
+          ? "Post set to active"
+          : "Post set to inactive"
       );
 
-      const changedPost = updated.find((p) => p.id === id);
-
-      if (changedPost) {
-        setStatusMessage(
-          changedPost.active
-            ? "Post set to active"
-            : "Post set to inactive"
-        );
-
-        // clear after 3 seconds
-        setTimeout(() => setStatusMessage(""), 3000);
-      }
-
-      return updated;
-    });
+      // clear after 6 seconds
+      setTimeout(() => setStatusMessage(""), 6000);
+    }
   }
 
   return (
@@ -119,7 +126,19 @@ export default function PostList() {
         Admin of Full Stack Blog
       </h1>
 
-      <form action="/api/logout" method="POST" className="mb-4">
+      <form
+        onSubmit={async (e) => { // e = the event of loging out of admin page
+          e.preventDefault(); // stop browser from refreshing page on submit
+
+          // Send request to log out, delete the auth cookie
+          await fetch("/api/auth", {
+            method: "DELETE",
+          });
+
+          window.location.href = "/"; // redirect to login screen
+        }}
+        className="mb-4"
+      >
         <button type="submit" className="admin-btn text-xl">
           Logout
         </button>
@@ -187,7 +206,15 @@ export default function PostList() {
         </label>
 
         {statusMessage && (
-          <p className="text-green-600 mb-4">{statusMessage}</p>
+          <p
+            className={`mb-4 ${
+              statusMessage === "Post set to active"
+                ? "text-green-600"
+                : "text-red-600"
+            }`}
+          >
+            {statusMessage}
+          </p>
         )}
       </div>
 
@@ -225,7 +252,9 @@ export default function PostList() {
               <p>{p.category}</p>
 
               <button
+                data-test-id={`toggle-${p.id}`}
                 className="admin-btn mt-2"
+                // toogle active status on click, passing the post ID to identify which post to update
                 onClick={() => toggleActive(p.id)}
               >
                 {p.active ? "Active" : "Inactive"}

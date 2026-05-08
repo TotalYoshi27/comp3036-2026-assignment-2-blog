@@ -15,8 +15,6 @@ export default function SearchBox() {
       onChange={(e) => {
         const val = e.target.value;
         setValue(val);
-
-        // This is what makes your test pass
         router.push(`/search?q=${val}`);
       }}
       className="border rounded px-3 py-2 w-64

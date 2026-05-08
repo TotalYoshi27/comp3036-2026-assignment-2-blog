@@ -64,7 +64,7 @@ export default defineConfig({
         ...devices["Desktop Chrome"],
         baseURL: "http://localhost:3002",
       },
-      dependencies: process.env.CI ? ["setup"] : [],
+      dependencies: ["setup"],
     },
     {
       name: "chromium",
@@ -110,20 +110,16 @@ export default defineConfig({
   ],
 
   /* Run your local dev server before starting the tests */
-  webServer: process.env.CI
-    ? [
-        {
-          reuseExistingServer: true,
-          command: "pnpm start:admin",
-          url: "http://localhost:3002",
-          // reuseExistingServer: !process.env.CI,
-        },
-        {
-          reuseExistingServer: true,
-          command: "pnpm start:web",
-          url: "http://localhost:3001",
-          // reuseExistingServer: !process.env.CI,
-        },
-      ]
-    : undefined,
+  webServer: [
+    {
+      command: "pnpm start:admin",
+      url: "http://localhost:3002",
+      reuseExistingServer: true,
+    },
+    {
+      command: "pnpm start:web",
+      url: "http://localhost:3001",
+      reuseExistingServer: true,
+    },
+  ],
 });

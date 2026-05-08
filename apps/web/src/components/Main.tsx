@@ -1,12 +1,16 @@
-import type { Post } from "@repo/db/data";
+import type { Prisma } from "@prisma/client";
 import Link from "next/link";
 
+type PostWithLikes = Prisma.PostGetPayload<{
+  include: { _count: { select: { likes: true } } };
+}>;
+
 export function Main({
-  posts,
-  className,
+  posts, // recives list of blog posts with like counts from page.tsx
+  className, // optional className for styling
 }: {
-  posts: Post[];
-  className?: string;
+  posts: PostWithLikes[] // expect list of blog posts with like counts
+  className?: string; // optional
 }) {
   return (
     <main className={className}>
@@ -77,7 +81,7 @@ export function Main({
 
                   <div className="flex gap-4">
                     <span>{post.views} views</span>
-                    <span>{post.likes} likes</span>
+                    <span>{post._count.likes} likes</span>
                   </div>
                 </div>
               </div>

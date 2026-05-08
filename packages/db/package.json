@@ -17,6 +17,10 @@
     "build": "tsc"
   },
   "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
     "./client": {
       "types": "./src/client.ts",
       "default": "./dist/client.js"
@@ -28,7 +32,12 @@
     "./seed": {
       "types": "./src/seed.ts",
       "default": "./dist/seed.js"
+    },
+    "./prisma": {
+      "types": "./src/prisma.ts",
+      "default": "./dist/prisma.js"
     }
+
   },
   "dependencies": {
     "@repo/env": "workspace:*"

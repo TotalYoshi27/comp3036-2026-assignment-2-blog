@@ -1,10 +1,9 @@
 import { categories } from "@/functions/categories";
-import type { Post } from "@repo/db/data";
+import type { Post } from "@prisma/client";
 import { toUrlPath } from "@repo/utils/url";
 import { SummaryItem } from "./SummaryItem";
 
 export function CategoryList({ posts }: { posts: Post[] }) {
-  // TODO: Implement proper category list
   return (
     <>
       {categories(posts).map((item) => (

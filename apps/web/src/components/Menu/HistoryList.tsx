@@ -1,5 +1,5 @@
 import { history } from "@/functions/history";
-import { type Post } from "@repo/db/data";
+import type { Post } from "@prisma/client";
 
 const months = [
   "",
@@ -28,7 +28,5 @@ export async function HistoryList({
 }) {
   const historyItems = history(posts);
 
-  // TODO: use the "history" function on "functions" directory to get the history
-  //       and render all history items using the SummaryItem component
   return <div>History List</div>;
 }

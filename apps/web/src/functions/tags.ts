@@ -1,38 +1,17 @@
-// import { posts, type Post } from "../components/data";
-/*
 export async function tags(posts: { tags: string; active: boolean }[]) {
-  // TODO: Implement per specification
-  return [];
-}
-*/
-/*
-import { type Post } from "@repo/db/data";
-
-export async function tags(posts: Post[]): Promise<string[]> {
-  const allTags = posts
-    .filter((post) => post.active) // keep this if you want only active posts
-    .flatMap((post) =>
-      post.tags.split(",").map((tag) => tag.trim())
-    );
-
-  return Array.from(new Set(allTags));
-}
-  */
-
-export async function tags(posts: { tags: string; active: boolean }[]) {
-  const map = new Map<string, number>();
+  const map = new Map<string, number>(); // stores count for how many times a tag appears
 
   posts
-    .filter((p) => p.active)
+    .filter((p) => p.active) // filter active posts
     .forEach((post) => {
       post.tags.split(",").forEach((tag) => {
         const t = tag.trim();
-        map.set(t, (map.get(t) || 0) + 1);
+        map.set(t, (map.get(t) || 0) + 1); // count tags, if tag exists increment count, else set to 1
       });
     });
 
-  return Array.from(map.entries())
+  return Array.from(map.entries()) // convert map to array of [name, count]
     .map(([name, count]) => ({ name, count }))
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort((a, b) => a.name.localeCompare(b.name)); // sort alphabetically by tag name
 }
 

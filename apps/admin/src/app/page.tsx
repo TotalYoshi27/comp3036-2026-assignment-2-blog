@@ -1,28 +1,71 @@
 import { cookies } from "next/headers";
+import jwt from "jsonwebtoken";
+import { env } from "@repo/env/admin";
+import { prisma } from "@repo/db/prisma";
 import PostList from "./components/PostList";
 
 export default async function Home() {
-  // Check if user is logged in by looking for auth token cookie
-  const loggedIn = (await cookies()).has("auth_token");
+  /* 1. Checks for JWT token
+    get all cookies, specifically look for auth token cookie safely without throwing error if it doesn't exist
+  */
+  const token = (await cookies()).get("auth_token")?.value;
 
+  let loggedIn = false;
+
+  try {
+    /* 2. Verify JWT token exists and is valid
+      get all cookies, specifically look for auth token cookie safely without throwing error if it doesn't exist
+    */
+    // if token exists, check if token is valid, signed in with secret, not expired
+    if (token) {
+      jwt.verify(token, env.JWT_SECRET);
+      loggedIn = true;
+    }
+  } catch { // 3. Handles invalid / missing token
+    loggedIn = false;
+  }
+  // 4. Shows login if not authenticated
   if (!loggedIn) {
     return (
-      <main>
-        <h1 className="admin-title" style={{ fontSize: "40px" }}>Admin Login</h1>
-        <p className="admin-title" style={{ fontSize: "20px" }}>Sign in to your account</p>
+      <main className="min-h-screen flex items-center justify-center bg-gray-100">
+        <div className="bg-white p-8 rounded-xl shadow-md w-full max-w-md">
+          
+          <h1 className="admin-title text-3xl mb-2 text-center">
+            Admin Login
+          </h1>
 
-        <form action="/api/login" method="POST">
-          <label htmlFor="password">Password</label>
-          <input id="password" name="password" type="password" />
-          <button type="submit">Sign In</button>
-        </form>
+          <p className="text-center text-gray-600 mb-6">
+            Sign in to your account
+          </p>
+
+          <form action="/api/auth" method="POST" className="space-y-4">
+            <div className="flex flex-col">
+              <label htmlFor="password" className="mb-1 font-medium">
+                Password
+              </label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                className="admin-input"
+                placeholder="Enter password"
+              />
+            </div>
+
+            <button type="submit" className="admin-btn w-full">
+              Sign In
+            </button>
+          </form>
+        </div>
       </main>
     );
   }
 
-  return (
-    <main>
-      <PostList />
-    </main>
-  );
+  // 5. Shows admin content if valid
+  // Fetch from database
+  const posts = await prisma.post.findMany({
+    orderBy: { id: "asc" },
+  });
+
+  return <PostList posts={posts} />;
 }
